@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/style.css">
+<title>Zedacin</title></head><body>
+<header><div class="wrap"><a class="logo" href="/">ZEDACIN</a></div></header>
+<main><div class="wrap hero">
+<h1 id="title">Page not found</h1>
+<p id="msg">This page doesn't exist. <a href="/">Go to the home page</a>.</p>
+<p><a id="open" href="#" hidden>Open Afterhours</a></p>
+</div></main>
+<script>
+// Invite links look like https://zedacin.com/i/CODE. GitHub Pages has no such page, so they land here:
+// show the code and try to open the app. Only letters and digits are accepted as a code.
+(function () {
+  var m = /^\/i\/([A-Za-z0-9]{4,20})\/?$/.exec(location.pathname);
+  if (!m) return;
+  var code = m[1].toUpperCase();
+  document.title = "Your Afterhours invite";
+  document.getElementById("title").textContent = "You're invited to Afterhours";
+  document.getElementById("msg").textContent = "Your invite code is " + code + ". Afterhours is an 18+ app in private beta in Bengaluru. " +
+    "If you have the app, it should open now; if not, keep this code and enter it in the app after you sign up.";
+  var open = document.getElementById("open");
+  open.href = "afterhours://i/" + code; open.hidden = false;
+  location.replace(open.href);
+})();
+</script>
+</body></html>
