@@ -3,6 +3,9 @@
 (() => {
 const API = "https://qqyynunyxicsokupdava.supabase.co/rest/v1/rpc/", KEY = "sb_publishable_cnxG1HY-8BSa9Htl_I4KpA_TfPK0WU4";
 const $ = (id) => document.getElementById(id);
+/* Turn this on only once our emails really arrive. Until then the page doesn't promise one (the app reads the same choice from the server: email_ready). */
+const EMAIL_READY = false;
+if (EMAIL_READY) for (const e of document.querySelectorAll("[data-mail]")) e.textContent = e.dataset.mail;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
@@ -16,7 +19,7 @@ const stage = (() => {
   still.remove();
   const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const FS = `precision highp float;
-uniform sampler2D a,b;uniform vec4 boxA,boxB;uniform vec2 size,fade;uniform float t,ampA,ampB,inA,inB;
+uniform sampler2D a,b;uniform vec4 boxA,boxB;uniform vec2 size,fade;uniform float t,ampA,ampB,inA,inB,low;
 float grain(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
 vec3 smear(sampler2D s,vec4 box,vec2 p,float amp,float g){
   float y=(p.y-box.y)/box.w;
@@ -40,14 +43,14 @@ void main(){
   float g=grain(p);vec3 c=vec3(0.);
   if(inA>.003)c+=smear(a,boxA,p,ampA,g)*inA;
   if(inB>.003)c+=smear(b,boxB,p,ampB,g)*inB;
-  c*=1.-smoothstep(fade.x,fade.y,p.y);
+  c*=(1.-smoothstep(fade.x,fade.y,p.y))*(1.-low);
   gl_FragColor=vec4(c+(g-.5)/255.,1.);
 }`;
   const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const pr = gl.createProgram(); gl.attachShader(pr, make(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, make(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p"); gl.vertexAttribPointer(gl.getAttribLocation(pr, "p"), 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const n of ["a", "b", "boxA", "boxB", "size", "fade", "t", "ampA", "ampB", "inA", "inB"]) U[n] = gl.getUniformLocation(pr, n);
+  const U = {}; for (const n of ["a", "b", "boxA", "boxB", "size", "fade", "t", "ampA", "ampB", "inA", "inB", "low"]) U[n] = gl.getUniformLocation(pr, n);
   gl.uniform1i(U.a, 0); gl.uniform1i(U.b, 1);
   const tex = PEOPLE.map(() => null);
   const load = (i) => tex[i] || (tex[i] = new Promise((done) => { const im = new Image(); im.onload = () => {
@@ -77,7 +80,7 @@ void main(){
       const leave = old ? (old.soft ? 1 - shown : 1 - Math.min(1, old.age / gone)) : 0;
       put(old, "A", gl.TEXTURE0, leave, old ? (old.soft ? drift + pull : calm ? 0 : -(drift + 300 * Math.pow(old.age / gone, 2))) : 0);
       put(cur, "B", gl.TEXTURE1, shown, drift + rush + pull);
-      gl.uniform2f(U.size, canvas.width, canvas.height); gl.uniform1f(U.t, clock);
+      gl.uniform2f(U.size, canvas.width, canvas.height); gl.uniform1f(U.t, clock); gl.uniform1f(U.low, wide ? 0 : 0.5 * dim);
       gl.uniform2f(U.fade, (wide ? 0.72 : 0.38 - 0.22 * dim) * canvas.height, (wide ? 1.0 : 0.70 - 0.08 * dim) * canvas.height);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -104,21 +107,29 @@ setTimeout(smile, calm ? 0 : 1500);
 if (canvas.isConnected && !calm) addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") stage.drag((e.clientX / innerWidth - 0.5) * 40); });
 
 /* Three states of the first screen. The link in the Instagram bio opens the form at once (#join). */
-const show = (id) => { for (const x of ["hello", "form", "done"]) { const el = $(x); el.hidden = x !== id; el.classList.toggle("in", x === id); } stage.back(id === "form"); };
+const show = (id) => { for (const x of ["hello", "form", "done"]) { const el = $(x); el.hidden = x !== id; el.classList.toggle("in", x === id); } hero.classList.toggle("open", id !== "hello"); stage.back(id !== "hello"); dispatchEvent(new Event("resize")); };
 function openForm(focus) { if ($("done").hidden) show("form"); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); if (focus) $("joinTitle").focus({ preventScroll: true }); }
 for (const a of document.querySelectorAll('a[href="#join"]')) a.addEventListener("click", (e) => { e.preventDefault(); openForm(true); });
 $("back").addEventListener("click", () => { show("hello"); $("open").focus({ preventScroll: true }); });
 if (location.hash === "#join") { openForm(false); }
 
 const PROBLEM = {
-  adults_only: "Casso is for people who are 18 or older.", invalid_email: "That email doesn't look right.", invalid_city: "Please write your city in English letters.",
+  adults_only: "Casso is for people who are 18 or older.", invalid_email: "Check your email address", invalid_city: "Write your city in English letters",
   rate_limited: "Too many sign-ups from this connection. Please try again in an hour.",
 };
-function problem(text, field) {
-  const e = $("err"); e.textContent = text; e.hidden = !text; $("email").removeAttribute("aria-invalid"); $("city").removeAttribute("aria-invalid"); $("tick").classList.remove("bad");
-  if (field === "adult") { $("tick").classList.add("bad"); $("adult").focus(); } else if (field) { $(field).setAttribute("aria-invalid", "true"); $(field).focus(); }
+const FIELD = { invalid_email: "email", invalid_city: "city" };
+const good = { email: () => /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test($("email").value.trim()), city: () => /^[A-Za-z][A-Za-z .'-]{1,39}$/.test($("city").value.trim()) };
+let busy = false;
+/** The button wakes up when everything is filled in properly. What was typed is never cleared by a problem. */
+const ready = () => { $("send").disabled = busy || !(good.email() && good.city() && $("adult").checked); };
+function mark(id, text) { const e = $(id + "Err"); e.textContent = text; e.hidden = !text; if (text) $(id).setAttribute("aria-invalid", "true"); else $(id).removeAttribute("aria-invalid"); }
+function problem(text) { const e = $("err"); e.textContent = text; e.hidden = !text; }
+for (const id of ["email", "city"]) {
+  $(id).addEventListener("input", () => { if (good[id]() || !$(id).value) mark(id, ""); problem(""); ready(); });
+  $(id).addEventListener("blur", () => { if ($(id).value.trim() && !good[id]()) mark(id, PROBLEM["invalid_" + id]); });
 }
-for (const id of ["email", "city", "adult"]) $(id).addEventListener("input", () => problem(""));
+$("adult").addEventListener("change", () => { problem(""); ready(); });
+ready(); // a browser can bring back what was typed before
 async function send(fn, body) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
   try { return await fetch(API + fn, { method: "POST", signal: stop.signal, headers: { apikey: KEY, "content-type": "application/json" }, body: JSON.stringify(body) }); } finally { clearTimeout(timer); }
@@ -127,24 +138,29 @@ const from = (new URLSearchParams(location.search).get("s") || "").slice(0, 24) 
 let note = null;
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (busy) return;
   const email = $("email").value.trim(), city = $("city").value.trim().replace(/\s+/g, " ");
-  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) return problem(PROBLEM.invalid_email, "email");
-  if (!city) return problem("Please add your city.", "city");
-  if (!/^[A-Za-z][A-Za-z .'-]{1,39}$/.test(city)) return problem(PROBLEM.invalid_city, "city");
-  if (!$("adult").checked) return problem("Please confirm that you're 18 or older.", "adult");
-  const b = $("send"); b.disabled = true; b.textContent = "One moment"; problem("");
+  if (!good.email()) { mark("email", PROBLEM.invalid_email); return $("email").focus(); }
+  if (!good.city()) { mark("city", PROBLEM.invalid_city); return $("city").focus(); }
+  if (!$("adult").checked) return problem(PROBLEM.adults_only);
+  const b = $("send"); busy = true; ready(); b.textContent = "One moment"; problem("");
   try {
     const r = await send("web_waitlist_join", { p_email: email, p_city: city, p_adult: true, p_source: from, p_trap: $("trap").value || null });
     const got = await r.json().catch(() => null);
-    if (!r.ok) { const m = got && got.message; problem(PROBLEM[m] || "That didn't go through. Please try again.", { invalid_email: "email", invalid_city: "city", adults_only: "adult" }[m]); return; }
+    if (!r.ok) {
+      const m = got && got.message, at = FIELD[m];
+      if (at) { mark(at, PROBLEM[m]); $(at).focus(); } else problem(PROBLEM[m] || "That didn't go through. Please try again.");
+      return;
+    }
     note = got; show("done"); $("doneTitle").focus({ preventScroll: true }); $("form").reset(); stage.show(1, true);
-  } catch { problem("That didn't go through. Check your connection and try again."); } finally { b.disabled = false; b.textContent = "Join the waitlist"; }
+  } catch { problem("That didn't go through. Check your connection and try again."); } finally { busy = false; b.textContent = "Join the waitlist"; ready(); }
 });
-for (const b of $("more").querySelectorAll("button")) b.addEventListener("click", async () => {
+$("skip").addEventListener("click", () => { note = null; $("more").hidden = true; $("share").focus({ preventScroll: true }); });
+for (const b of $("more").querySelectorAll("[data-v]")) b.addEventListener("click", async () => {
   if (!note) return;
   const id = note; note = null;
   b.setAttribute("aria-pressed", "true");
-  try { const r = await send("web_waitlist_note", { p_id: id, p_gender: b.dataset.v }); if (!r.ok) throw 0; $("more").querySelector("legend").textContent = "Thank you. That's everything."; for (const x of $("more").querySelectorAll("button")) if (x !== b) x.disabled = true; }
+  try { const r = await send("web_waitlist_note", { p_id: id, p_gender: b.dataset.v }); if (!r.ok) throw 0; $("more").querySelector("legend").textContent = "Thank you. That's everything."; $("skip").hidden = true; for (const x of $("more").querySelectorAll("[data-v]")) if (x !== b) x.disabled = true; }
   catch { note = id; b.setAttribute("aria-pressed", "false"); }
 });
 $("share").addEventListener("click", async () => {
@@ -152,6 +168,16 @@ $("share").addEventListener("click", async () => {
   if (navigator.share) { try { await navigator.share({ title: "Casso", text: "Sex matters. So does who you talk to about it.", url: link }); } catch { /* closed without sharing */ } return; }
   try { await navigator.clipboard.writeText(link); b.textContent = "Link copied"; } catch { b.textContent = link; }
 });
+
+/* Unsaid, tried out by two made-up people. Nothing here is kept or sent. */
+const people = [...$("demo").querySelectorAll('[role="radiogroup"]')];
+const both = () => { const yes = people.every((g) => g.querySelector('[aria-checked="true"]').textContent === "Yes"); $("both").hidden = !yes; $("none").hidden = yes; };
+for (const g of people) {
+  const all = [...g.querySelectorAll("button")];
+  const pick = (b) => { for (const x of all) { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; } both(); };
+  all.forEach((b, i) => { b.tabIndex = i ? -1 : 0; b.addEventListener("click", () => pick(b)); });
+  g.addEventListener("keydown", (e) => { const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return; e.preventDefault(); const next = all[(all.indexOf(document.activeElement) + step + all.length) % all.length]; pick(next); next.focus(); });
+}
 
 /* The scene further down plays when it comes on screen. */
 const talk = $("talk");
