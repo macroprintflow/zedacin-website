@@ -1,45 +1,13 @@
-// The waitlist page: a name to shuffle, a person who appears out of the dark, and one form.
-// Nothing is saved in the browser and nothing is sent until "Put me on the list" is pressed.
+// The landing page: a person who appears out of the dark and smiles after a pause, and one short form.
+// Nothing is saved in the browser and nothing is sent until the form is.
 (() => {
-const API = "https://qqyynunyxicsokupdava.supabase.co/rest/v1/rpc/web_join_waitlist", KEY = "sb_publishable_cnxG1HY-8BSa9Htl_I4KpA_TfPK0WU4";
+const API = "https://qqyynunyxicsokupdava.supabase.co/rest/v1/rpc/", KEY = "sb_publishable_cnxG1HY-8BSa9Htl_I4KpA_TfPK0WU4";
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
-/* Names. The same lists live in the database (private.name_parts); tools/check-names.py compares them. */
-const FIRST = ["Plausible Deniability", "Out Of Office", "Dinner Apparently", "Poor Judgement", "Definitely Asleep", "Mutual Trouble", "Off The Record", "Subject To Availability", "Unfinished Business", "False Alarm", "Questionable Timing"];
-const PHRASES = "Plausible Deniability|Poor Judgement|Mutual Trouble|Dinner Apparently|Unfinished Business|Off The Record|Questionable Timing|False Alarm|Out Of Office|Subject To Availability|Definitely Asleep|Strictly Speaking|Fashionably Late|Second Opinion|Creative Differences|Conflict Of Interest|Pending Approval|Last Minute Plans|Minor Detail|Good On Paper|Better In Person|Between Meetings|Casual Friday|Lost Luggage|Window Seat|Do Not Disturb|Airplane Mode|Low Battery|Out Of Context|Loosely Based|Fine Print|Wrong Number|Unknown Caller|Missed Call|Voice Note|Long Weekend|Late Checkout|Early Departure|Table For Two|Off Menu|No Cutlery|Plus One|Guest List|Dress Code|After Party|Deleted Scene|Plot Twist|Spoiler Alert|Unreliable Narrator|Margin Of Error|Educated Guess|Rough Estimate|Rounding Error|Statistically Unlikely|Anonymous Tip|Usual Suspect|Alibi Pending|Innocent Bystander|Key Witness|Reasonable Doubt|Case Closed|No Further Questions|Under Review|Work In Progress|Beta Version|Known Issue|Soft Launch|Hard Stop|Open To Suggestions|Open Secret|Inside Joke|Running Late|Nearly There|Five More Minutes|Traffic Probably|Typing Again|Reply All|Do Not Forward|Spam Folder|Saved As Draft|Final Final Version|Other Plans|Prior Commitments|Previous Arrangements|Technical Difficulties|Weather Permitting|Time Permitting|Batteries Not Included|Serving Suggestion|Limited Edition|While Stocks Last|No Refunds|Sold Separately|Mildly Famous|Quietly Confident|Cautiously Optimistic|Suspiciously Calm|Politely Interested|Vaguely Familiar|Slightly Overdressed|Accidentally On Purpose|Highly Unlikely|Fairly Certain|Not Entirely Sure|Technically Free|Briefly Available|Currently Elsewhere|Conveniently Nearby|Unexpected Guest|Surprise Ending|Happy Accident|Bold Move|Lucky Guess|Wild Card|Corner Table|Night Shift|Day Off|Long Story|Short Notice|Short Answer|Silent Partner|Secret Ingredient|Acquired Taste|New Arrival|Local Legend|Minor Celebrity|Small Talk|Straight Face|Poker Face|Double Booked|Rain Check|Warm Welcome|Dress Rehearsal|Front Row|Cheap Seats|Backstage Pass|Guest Appearance|Special Mention|Honourable Mention|Further Reading|To Be Continued|To Be Confirmed|Details To Follow|Terms Apply|Results May Vary|Handle With Care|This Way Up|Mind The Gap|Lost And Found|No Comment|On Second Thought|Third Time Lucky|Any Other Business|Meeting Adjourned|Action Item|Quick Question|Gentle Reminder|Kindly Ignore|As Discussed|Per My Last Email|Noted With Thanks|Sent By Mistake|Browser History|Private Browsing|Incognito Tab|Unread Message|Forgotten Password|Unsaved Changes|Software Update|Factory Settings|Exact Change|Keep The Change|Extra Cheese|No Onions|Second Helping|Midnight Snack|Cold Coffee|Wrong Floor|Emergency Exit|Scenic Route|Wrong Turn|Free Parking|Platform Nine|Delayed Flight|Final Boarding Call|Hand Luggage|Duty Free|Transit Lounge|Middle Seat|Monsoon Excuse|Power Cut".split("|");
-const A = "Impeccable Selective Convenient Unfinished Mutual Plausible Strategic Deliberate Accidental Undisclosed Tentative Unofficial Unexpected Reasonable Excellent Creative Temporary Mild Minor Remarkable Confidential Curious Subtle Unlikely Quiet Classified Overdue Borrowed Improvised Unconfirmed Negotiable Casual".split(" ");
-const B = "Timing Plans Excuses Advice Opinions Decisions Distraction Detour Exit Coincidence Arrangement Memory Silence Meeting Appointment Alibi Confidence Optimism Restraint Priorities Agenda Theory Explanation Business Delay Enthusiasm Curiosity Negotiation Itinerary Introduction Reservations Mystery Genius Encore".split(" ");
-const CITIES = [["Biggest cities", "Bengaluru|Mumbai|Delhi NCR|Hyderabad|Pune|Chennai|Kolkata|Ahmedabad|Goa|Chandigarh"], ["More cities", "Agra|Amritsar|Bhopal|Bhubaneswar|Coimbatore|Dehradun|Gangtok|Guwahati|Gwalior|Hubballi|Imphal|Indore|Jabalpur|Jaipur|Jalandhar|Jammu|Jamshedpur|Jodhpur|Kanpur|Kochi|Kozhikode|Lucknow|Ludhiana|Madurai|Mangaluru|Mysuru|Nagpur|Nashik|Patna|Puducherry|Raipur|Rajkot|Ranchi|Shillong|Shimla|Siliguri|Srinagar|Surat|Thiruvananthapuram|Udaipur|Vadodara|Varanasi|Vijayawada|Visakhapatnam"]];
-
-const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
-const seen = new Set(), best = FIRST.slice(1).sort(() => Math.random() - 0.5);
-let alias = FIRST[0], tries = 0;
-seen.add(alias);
-function nextName() {
-  tries += 1;
-  // The best ones come first, then everything.
-  if (best.length && tries % 3 !== 0) { const n = best.pop(); seen.add(n); return n; }
-  for (let i = 0; i < 60; i += 1) {
-    let n = pickOne(PHRASES);
-    if (Math.random() < 0.4) { const a = pickOne(A), b = pickOne(B); if (a.length + b.length > 21) continue; n = a + " " + b; }
-    if (!seen.has(n)) { seen.add(n); return n; }
-  }
-  seen.clear(); return pickOne(PHRASES);
-}
-/** Two lines, as even as they can be, so the page never jumps. */
-function twoLines(name) {
-  const w = name.split(" "); let cut = 1, longest = 99;
-  for (let i = 1; i < w.length; i += 1) { const m = Math.max(w.slice(0, i).join(" ").length, w.slice(i).join(" ").length); if (m < longest) { longest = m; cut = i; } }
-  return [w.slice(0, cut).join(" "), w.slice(cut).join(" ")];
-}
-
-/* The person. Each picture smears into place, keeps drifting a little, and leaves the way it came. */
-const PEOPLE = [
-  { src: "img/p1.webp", x: 0.5, y: 0.56 }, { src: "img/p3.webp", x: 0.55, y: 0.56 }, { src: "img/p2.webp", x: 0.5, y: 0.56 },
-  { src: "img/p5.webp", x: 0.52, y: 0.52 }, { src: "img/p4.webp", x: 0.5, y: 0.5 }, { src: "img/p6.webp", x: 0.52, y: 0.56 }, { src: "img/p1.webp", x: 0.5, y: 0.56 },
-];
+/* The person. She smears into place, keeps drifting a little, and after a pause she smiles. */
+const PEOPLE = [{ src: "img/w1.webp", x: 0.5, y: 0.56 }, { src: "img/w2.webp", x: 0.5, y: 0.56 }];
 const canvas = $("stage"), hero = $("top"), still = $("still");
 const stage = (() => {
   let gl = null;
@@ -94,7 +62,7 @@ void main(){
   }
   /** Where a picture goes: the head sits above the words on a phone and beside them on a computer. */
   function box(f) {
-    const h = (wide ? 1.22 : 0.95) * H, w = h * 2 / 3, cx = wide ? W * 0.71 : W * 0.5, cy = wide ? H * 0.47 : H * 0.345;
+    const h = (wide ? 1.22 : 0.80) * H, w = h * 2 / 3, cx = wide ? W * 0.71 : W * 0.5, cy = wide ? H * 0.47 : H * 0.265;
     return [cx - f.x * w, cy - f.y * h, w, h].map((v) => v * dpr);
   }
   function draw(now) {
@@ -103,13 +71,14 @@ void main(){
     const unit = (wide ? 1.7 : 1) * dpr, drift = calm ? 0 : 13 * (0.72 + 0.28 * Math.sin(clock * 0.55));
     const put = (s, at, slot, fIn, amp) => { gl.activeTexture(slot); gl.bindTexture(gl.TEXTURE_2D, s ? s.tex : cur.tex); gl.uniform4fv(U["box" + at], box(PEOPLE[(s || cur).i])); gl.uniform1f(U["in" + at], s ? fIn : 0); gl.uniform1f(U["amp" + at], amp * unit); };
     if (cur) {
-      cur.age += dt; const slow = cur.first ? 2.1 : 3.9, rush = calm ? 0 : (cur.first ? 300 : 240) * Math.exp(-cur.age * slow);
-      const come = Math.min(1, cur.age / (cur.first ? 1.1 : 0.42));
-      if (old) { old.age += dt; if (old.age > 0.34) old = null; }
-      put(old, "A", gl.TEXTURE0, old ? 1 - Math.min(1, old.age / 0.34) : 0, old ? (calm ? 0 : -(drift + 300 * Math.pow(old.age / 0.34, 2))) * old.way : 0);
-      put(cur, "B", gl.TEXTURE1, come * come * (3 - 2 * come), (drift + rush) * cur.way + pull);
+      cur.age += dt; const slow = cur.first ? 2.1 : 3.9, rush = calm || cur.soft ? 0 : (cur.first ? 300 : 240) * Math.exp(-cur.age * slow);
+      const span = cur.soft ? 0.9 : cur.first ? 1.1 : 0.42, come = Math.min(1, cur.age / span), shown = come * come * (3 - 2 * come), gone = old && old.soft ? 0.9 : 0.34;
+      if (old) { old.age += dt; if (old.age > gone) old = null; }
+      const leave = old ? (old.soft ? 1 - shown : 1 - Math.min(1, old.age / gone)) : 0;
+      put(old, "A", gl.TEXTURE0, leave, old ? (old.soft ? drift + pull : calm ? 0 : -(drift + 300 * Math.pow(old.age / gone, 2))) : 0);
+      put(cur, "B", gl.TEXTURE1, shown, drift + rush + pull);
       gl.uniform2f(U.size, canvas.width, canvas.height); gl.uniform1f(U.t, clock);
-      gl.uniform2f(U.fade, (wide ? 0.72 : 0.42 - 0.26 * dim) * canvas.height, (wide ? 1.0 : 0.77 - 0.13 * dim) * canvas.height);
+      gl.uniform2f(U.fade, (wide ? 0.72 : 0.38 - 0.22 * dim) * canvas.height, (wide ? 1.0 : 0.70 - 0.08 * dim) * canvas.height);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     if (seenOnScreen && !document.hidden && !(calm && cur && cur.age > 2 && !old && Math.abs(dimTo - dim) < 0.01)) raf = requestAnimationFrame(draw);
@@ -120,87 +89,71 @@ void main(){
   let asked = 0;
   return {
     count: PEOPLE.length,
-    async show(i, way = 1) { const my = ++asked, x = await load(i); if (!x || my !== asked) return; old = cur ? { ...cur, age: 0, way } : null; cur = { tex: x, i, age: 0, way, first: !old }; wake(); PEOPLE.forEach((_, k) => { if (k === (i + 1) % PEOPLE.length) load(k); }); },
+    /** `soft` changes only the face: no smear, one picture melts into the other. */
+    async show(i, soft = false) { const my = ++asked, x = await load(i); if (!x || my !== asked || (cur && cur.i === i)) return; old = cur ? { ...cur, age: 0, way: 1, soft } : null; cur = { tex: x, i, age: 0, way: 1, first: !old, soft }; wake(); PEOPLE.forEach((_, k) => load(k)); },
     drag(px) { pullTo = px; wake(); },
     /** Behind the form the picture steps back, so the words stay easy to read. */
     back(on) { dimTo = on ? 1 : 0; wake(); },
   };
 })();
 
-/* Shuffling. */
-const nameBox = $("name");
-let person = 0;
-function writeName(way) {
-  const [one, two] = twoLines(alias); nameBox.replaceChildren(...[one, two].map((x) => Object.assign(document.createElement("span"), { textContent: x })));
-  if (calm || !nameBox.animate) return;
-  [...nameBox.children].forEach((s, k) => s.animate([
-    { opacity: 0, transform: `translateX(${way * 34}px)`, letterSpacing: ".05em", textShadow: `${way * 26}px 0 16px rgba(255,61,129,.95), ${way * -20}px 0 16px rgba(109,94,252,.95)`, color: "rgba(255,255,255,.15)" },
-    { opacity: 1, transform: "none", letterSpacing: "-.035em", textShadow: "0 0 0 rgba(255,61,129,0), 0 0 0 rgba(109,94,252,0)", color: "#fff" }],
-    { duration: 620, delay: 70 + k * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
-}
-function shuffle(way = 1) { alias = nextName(); person = (person + 1) % (stage.count - 1); writeName(way); stage.show(person, way); }
-$("shuffle").addEventListener("click", () => shuffle(1));
-nameBox.addEventListener("click", () => shuffle(1)); nameBox.style.pointerEvents = "auto";
-let from = null;
-if (canvas.isConnected) {
-  canvas.addEventListener("pointerdown", (e) => { from = { x: e.clientX, at: performance.now() }; });
-  addEventListener("pointermove", (e) => { if (from) stage.drag((e.clientX - from.x) * 1.1); else if (e.pointerType === "mouse" && !calm) stage.drag((e.clientX / innerWidth - 0.5) * 46); });
-  const end = (e) => { if (!from) return; const dx = e.clientX - from.x; from = null; stage.drag(0); if (e.type === "pointerup" && !$("pick").hidden && (Math.abs(dx) > 56 || Math.abs(dx) < 6)) shuffle(dx < 0 ? -1 : 1); };
-  addEventListener("pointerup", end); addEventListener("pointercancel", end);
-}
+/* First a look. Half a second to wonder. Then the smile, and the second half of the sentence. */
+stage.show(0);
+const smile = () => { hero.classList.add("smiled"); stage.show(1, true); };
+setTimeout(smile, calm ? 0 : 1500);
+if (canvas.isConnected && !calm) addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") stage.drag((e.clientX / innerWidth - 0.5) * 40); });
 
-/* Age and city. */
-const age = $("age"), city = $("city"), town = $("town");
-for (let n = 18; n <= 75; n += 1) age.add(new Option(String(n), String(n), n === 27, n === 27));
-city.replaceChildren(...CITIES.map(([label, list]) => { const g = document.createElement("optgroup"); g.label = label; list.split("|").forEach((c) => g.append(new Option(c, c))); return g; }), new Option("Another city", "other"));
-const where = () => (city.value === "other" ? town.value.trim().replace(/\s+/g, " ") : city.value);
-const wanted = (new URLSearchParams(location.search).get("city") || "").toLowerCase();
-for (const o of city.options) if (wanted && o.value.toLowerCase() === wanted) o.selected = true;
-function cityChanged() {
-  $("townBox").hidden = city.value !== "other";
-  $("next").textContent = city.value === "other" ? "Join your city's waitlist" : where().length > 11 ? `Join the ${where()} list` : `Join the ${where()} waitlist`;
-}
-city.addEventListener("change", () => { cityChanged(); if (city.value === "other") town.focus(); });
-cityChanged();
+/* Three states of the first screen. The link in the Instagram bio opens the form at once (#join). */
+const show = (id) => { for (const x of ["hello", "form", "done"]) { const el = $(x); el.hidden = x !== id; el.classList.toggle("in", x === id); } stage.back(id === "form"); };
+function openForm(focus) { if ($("done").hidden) show("form"); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); if (focus) $("joinTitle").focus({ preventScroll: true }); }
+for (const a of document.querySelectorAll('a[href="#join"]')) a.addEventListener("click", (e) => { e.preventDefault(); openForm(true); });
+$("back").addEventListener("click", () => { show("hello"); $("open").focus({ preventScroll: true }); });
+if (location.hash === "#join") { openForm(false); }
 
-/* The form. */
-const show = (id) => { for (const x of ["pick", "join", "done"]) { const el = $(x); el.hidden = x !== id; el.classList.toggle("in", x === id); } stage.back(id === "join"); };
 const PROBLEM = {
-  under_18: "Casso is for people who are 18 or older.", invalid_email: "That email doesn't look right.", invalid_city: "Please write your city in English letters.",
-  invalid_name: "That name has expired. Go back and shuffle once more.", rate_limited: "Too many sign-ups from this connection. Please try again in an hour.",
+  adults_only: "Casso is for people who are 18 or older.", invalid_email: "That email doesn't look right.", invalid_city: "Please write your city in English letters.",
+  rate_limited: "Too many sign-ups from this connection. Please try again in an hour.",
 };
-function problem(text, field) { const e = $("err"); e.textContent = text; e.hidden = !text; for (const f of [$("email")]) f.removeAttribute("aria-invalid"); if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); } }
-$("next").addEventListener("click", () => {
-  if (city.value === "other" && !/^[A-Za-z][A-Za-z .'-]{1,39}$/.test(where())) { town.setAttribute("aria-invalid", "true"); town.focus(); return; }
-  town.removeAttribute("aria-invalid"); problem("");
-  $("joinTitle").textContent = `${alias}, ${age.value}`; $("noteCity").textContent = where(); show("join"); $("joinTitle").focus({ preventScroll: true });
-});
-$("back").addEventListener("click", () => { show("pick"); $("next").focus({ preventScroll: true }); });
-$("email").addEventListener("input", () => problem(""));
-$("join").addEventListener("change", () => problem(""));
-$("join").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const gender = new FormData($("join")).get("gender"), email = $("email").value.trim();
-  if (!gender) return problem("Pick one: woman, man or non-binary.");
-  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) return problem(PROBLEM.invalid_email, $("email"));
-  const b = $("send"); b.disabled = true; b.textContent = "One moment"; problem("");
+function problem(text, field) {
+  const e = $("err"); e.textContent = text; e.hidden = !text; $("email").removeAttribute("aria-invalid"); $("city").removeAttribute("aria-invalid"); $("tick").classList.remove("bad");
+  if (field === "adult") { $("tick").classList.add("bad"); $("adult").focus(); } else if (field) { $(field).setAttribute("aria-invalid", "true"); $(field).focus(); }
+}
+for (const id of ["email", "city", "adult"]) $(id).addEventListener("input", () => problem(""));
+async function send(fn, body) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+  try { return await fetch(API + fn, { method: "POST", signal: stop.signal, headers: { apikey: KEY, "content-type": "application/json" }, body: JSON.stringify(body) }); } finally { clearTimeout(timer); }
+}
+const from = (new URLSearchParams(location.search).get("s") || "").slice(0, 24) || null; // which of our links this was
+let note = null;
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim(), city = $("city").value.trim().replace(/\s+/g, " ");
+  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) return problem(PROBLEM.invalid_email, "email");
+  if (!city) return problem("Please add your city.", "city");
+  if (!/^[A-Za-z][A-Za-z .'-]{1,39}$/.test(city)) return problem(PROBLEM.invalid_city, "city");
+  if (!$("adult").checked) return problem("Please confirm that you're 18 or older.", "adult");
+  const b = $("send"); b.disabled = true; b.textContent = "One moment"; problem("");
   try {
-    const r = await fetch(API, { method: "POST", signal: stop.signal, headers: { apikey: KEY, "content-type": "application/json" },
-      body: JSON.stringify({ p_name: alias, p_city: where(), p_age: Number(age.value), p_gender: gender, p_email: email, p_source: new URLSearchParams(location.search).get("s") || null, p_trap: $("trap").value || null }) });
-    if (!r.ok) { const m = (await r.json().catch(() => ({}))).message; problem(PROBLEM[m] || "That didn't go through. Please try again.", m === "invalid_email" ? $("email") : null); return; }
-    $("doneTitle").textContent = `${alias} is on the ${where()} list.`; show("done"); $("doneTitle").focus({ preventScroll: true }); $("email").value = ""; stage.show(stage.count - 1, 1);
-  } catch { problem("That didn't go through. Check your connection and try again."); } finally { clearTimeout(timer); b.disabled = false; b.textContent = "Put me on the list"; }
+    const r = await send("web_waitlist_join", { p_email: email, p_city: city, p_adult: true, p_source: from, p_trap: $("trap").value || null });
+    const got = await r.json().catch(() => null);
+    if (!r.ok) { const m = got && got.message; problem(PROBLEM[m] || "That didn't go through. Please try again.", { invalid_email: "email", invalid_city: "city", adults_only: "adult" }[m]); return; }
+    note = got; show("done"); $("doneTitle").focus({ preventScroll: true }); $("form").reset(); stage.show(1, true);
+  } catch { problem("That didn't go through. Check your connection and try again."); } finally { b.disabled = false; b.textContent = "Join the waitlist"; }
+});
+for (const b of $("more").querySelectorAll("button")) b.addEventListener("click", async () => {
+  if (!note) return;
+  const id = note; note = null;
+  b.setAttribute("aria-pressed", "true");
+  try { const r = await send("web_waitlist_note", { p_id: id, p_gender: b.dataset.v }); if (!r.ok) throw 0; $("more").querySelector("legend").textContent = "Thank you. That's everything."; for (const x of $("more").querySelectorAll("button")) if (x !== b) x.disabled = true; }
+  catch { note = id; b.setAttribute("aria-pressed", "false"); }
 });
 $("share").addEventListener("click", async () => {
-  const link = "https://zedacin.com/casso.html?s=friend";
-  if (navigator.share) { try { await navigator.share({ title: "Casso", text: "What should we call you?", url: link }); } catch { /* closed without sharing */ } return; }
-  try { await navigator.clipboard.writeText(link); $("shareNote").textContent = "Link copied. It opens the page, not your name."; } catch { $("shareNote").textContent = link; }
+  const link = "https://zedacin.com/casso?s=friend", b = $("share");
+  if (navigator.share) { try { await navigator.share({ title: "Casso", text: "Sex matters. So does who you talk to about it.", url: link }); } catch { /* closed without sharing */ } return; }
+  try { await navigator.clipboard.writeText(link); b.textContent = "Link copied"; } catch { b.textContent = link; }
 });
 
-/* The chat further down starts when it comes on screen. */
+/* The scene further down plays when it comes on screen. */
 const talk = $("talk");
-if ("IntersectionObserver" in window) { const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { talk.classList.add("on"); o.disconnect(); } }, { threshold: 0.35 }); o.observe(talk); } else talk.classList.add("on");
-
-stage.show(0, 1); writeName(1);
+if ("IntersectionObserver" in window) { const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { talk.classList.add("on"); o.disconnect(); } }, { threshold: 0.5 }); o.observe(talk); } else talk.classList.add("on");
 })();
