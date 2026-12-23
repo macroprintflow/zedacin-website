@@ -10,7 +10,7 @@
 // DigiLocker sends people here after the ID check. This page only hands control back to the app.
 // It reads one value, the app's own link name, and accepts nothing outside the two names below.
 (function () {
-  var allowed = ["afterhours", "projectaether"];
+  var allowed = ["casso", "projectaether"];
   var s = new URLSearchParams(location.search).get("s") || "";
   var msg = document.getElementById("msg"), open = document.getElementById("open");
   history.replaceState(null, "", location.pathname);
