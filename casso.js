@@ -161,6 +161,12 @@ async function send(fn, body) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
   try { return await fetch(API + fn, { method: "POST", signal: stop.signal, headers: { apikey: KEY, "content-type": "application/json" }, body: JSON.stringify(body) }); } finally { clearTimeout(timer); }
 }
+/** After applying: what the server has to say to this person, if anything. */
+function thank({ words, no_fee }) {
+  const [title, head, text] = Array.isArray(words) ? words : ["Application received.", "No membership fee.", "We're not charging women for membership. We still read every application, so the people you meet have been through the same."];
+  $("doneTitle").textContent = title; $("gift1").textContent = head; $("gift2").textContent = text;
+  $("gift").hidden = !words && !no_fee;
+}
 const from = (new URLSearchParams(location.search).get("s") || "").slice(0, 24) || null; // which of our links this was
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -175,6 +181,7 @@ $("form").addEventListener("submit", async (e) => {
       if (at) { mark(at, PROBLEM[m]); $(at).focus(); } else problem(PROBLEM[m] || "That didn't go through. Please try again.");
       return;
     }
+    thank((await r.json().catch(() => null)) || {});
     show("done"); $("doneTitle").focus({ preventScroll: true }); $("form").reset(); choose(null); stage.show(1, true);
   } catch { problem("That didn't go through. Check your connection and try again."); } finally { busy = false; b.textContent = "Join the waitlist"; ready(); }
 });

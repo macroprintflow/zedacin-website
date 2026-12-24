@@ -54,6 +54,7 @@ h1 em{display:block;font-size:1.13em;line-height:1.02;color:var(--pink);letter-s
 .hint{margin:-8px 0 8px}.sure{margin:0 0 14px}
 .err{color:#FF9B9D;font-size:14px;line-height:1.4;margin:0 0 14px}
 .join .terms{margin-top:14px;text-align:center}.join .terms a{display:inline-block;padding:8px 12px;color:#fff}
+.gift{margin:16px 0 4px;padding:18px 20px;border-radius:24px;background:rgba(33,23,43,.72);box-shadow:inset 0 0 0 1px rgba(226,214,255,.16);max-width:40ch}.gift p{font-size:16px;line-height:1.42;color:#F3EDF4}.gift .gift1{font-weight:500;font-size:18px;color:var(--pink);margin-bottom:4px}
 .done .sub{color:#E3DDE4;margin:12px 0 20px;max-width:38ch}
 .more{border:0;margin:0 0 18px;padding:0;min-width:0}.more legend{padding:0}.opts button:focus-visible{outline-offset:2px}.pair{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px}.opt{color:var(--mute)}
 .opts{display:flex;gap:8px}.opts button{flex:1 1 0;min-width:0;height:48px;border:0;border-radius:24px;padding:0 8px;color:#fff;font:500 16px/1 var(--sans);letter-spacing:-.01em;background:rgba(38,33,45,.84);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);cursor:pointer}
@@ -144,6 +145,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <p class="small terms"><a href="casso-privacy.html#your-application">Privacy</a></p>
 </form>
 <section class="done" id="done" hidden><p class="line1">Dating for people who say what they want.</p><h2 class="title" id="doneTitle" tabindex="-1">Application received.</h2>
+<div class="gift" id="gift" hidden><p class="gift1" id="gift1"></p><p id="gift2"></p></div>
 <p class="sub">Nothing else to do for now. A person will read it, and the answer comes by email. If you don't see our first email, look in spam.</p>
 <button class="go line" id="share" type="button">Tell a friend</button></section>
 <noscript><p class="small">To join without JavaScript, write to <a href="mailto:hello@zedacin.com">hello@zedacin.com</a> with your city, your age, and whether you're a woman, a man or non-binary. 18+ only.</p></noscript>
@@ -202,5 +204,5 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <dialog class="sheet" id="leave" aria-labelledby="leaveTitle"><div class="done"><h2 class="title" id="leaveTitle" tabindex="-1">Take your email off the list?</h2>
 <p class="sub" id="leaveText">We delete your application and everything in it. There's no undo.</p><p class="err" id="leaveErr" role="alert" hidden></p>
 <button class="go" id="leaveYes" type="button">Take me off</button><button class="go line" id="leaveNo" type="button" style="margin-top:12px">Keep it</button></div></dialog>
-<script src="casso.js?v=8" defer></script>
+<script src="casso.js?v=9" defer></script>
 </body></html>
