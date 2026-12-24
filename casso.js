@@ -162,10 +162,14 @@ async function send(fn, body) {
   try { return await fetch(API + fn, { method: "POST", signal: stop.signal, headers: { apikey: KEY, "content-type": "application/json" }, body: JSON.stringify(body) }); } finally { clearTimeout(timer); }
 }
 /** After applying: what the server has to say to this person, if anything. */
-function thank({ words, no_fee }) {
-  const [title, head, text] = Array.isArray(words) ? words : ["Application received.", "No membership fee.", "We're not charging women for membership. We still read every application, so the people you meet have been through the same."];
-  $("doneTitle").textContent = title; $("gift1").textContent = head; $("gift2").textContent = text;
-  $("gift").hidden = !words && !no_fee;
+function thank({ offer: o }) {
+  $("doneTitle").textContent = o ? o.title : "Application received.";
+  $("gift").hidden = !o;
+  if (!o) return;
+  $("was").hidden = $("wasSaid").hidden = !o.was;
+  $("was").textContent = o.was || ""; $("wasSaid").textContent = o.was ? `Not ${o.was}, but ` : "";
+  $("now").textContent = o.now; $("gift1").classList.toggle("price", !!o.was);
+  $("gift2").textContent = o.body; $("gift3").textContent = o.small;
 }
 const from = (new URLSearchParams(location.search).get("s") || "").slice(0, 24) || null; // which of our links this was
 $("form").addEventListener("submit", async (e) => {
