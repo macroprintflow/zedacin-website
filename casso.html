@@ -52,19 +52,13 @@ h1 em{display:block;font-size:1.13em;line-height:1.02;color:var(--pink);letter-s
 .field[aria-invalid=true]{box-shadow:inset 0 0 0 1.6px #FF9B9D;margin-bottom:8px}
 .small{font-size:13.5px;line-height:1.42;color:var(--mute)}
 .hint{margin:-8px 0 8px}.sure{margin:0 0 14px}
-.tick{display:flex;align-items:center;gap:14px;min-height:48px;margin-bottom:6px;cursor:pointer;font-size:16px}
-.tick input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:7px;background:rgba(28,25,31,.92);box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.45);display:grid;place-items:center;cursor:pointer}
-.tick input::after{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--ink);border-width:0 0 2.2px 2.2px;transform:rotate(-45deg);opacity:0}
-.tick input:checked{background:#fff;box-shadow:none}.tick input:checked::after{opacity:1}
-.tick.bad input{box-shadow:inset 0 0 0 1.8px #FF9BB0}
 .err{color:#FF9B9D;font-size:14px;line-height:1.4;margin:0 0 14px}
 .join .terms{margin-top:14px;text-align:center}.join .terms a{display:inline-block;padding:8px 12px;color:#fff}
 .done .sub{color:#E3DDE4;margin:12px 0 20px;max-width:38ch}
-.more{border:0;margin:0 0 14px;padding:0;min-width:0}.more legend{padding:0;margin-bottom:10px;font-size:15px;line-height:1.4;color:var(--mute)}
+.more{border:0;margin:0 0 18px;padding:0;min-width:0}.more legend{padding:0}.opts button:focus-visible{outline-offset:2px}.pair{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px}.opt{color:var(--mute)}
 .opts{display:flex;gap:8px}.opts button{flex:1 1 0;min-width:0;height:48px;border:0;border-radius:24px;padding:0 8px;color:#fff;font:500 16px/1 var(--sans);letter-spacing:-.01em;background:rgba(38,33,45,.84);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);cursor:pointer}
-.opts button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:none}
-.line{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);color:#fff}@media(hover:hover){.line:hover{background:rgba(255,255,255,.1)}}
-.skip{display:block;margin:6px auto 0;min-height:44px;padding:0 18px;border:0;background:none;color:#fff;font:500 16px/1 var(--sans);cursor:pointer}
+.opts button[aria-checked=true]{background:var(--white);color:var(--ink);box-shadow:none}
+.line{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);color:#fff}@media(hover:hover){.go.line:not([disabled]):hover{background:rgba(255,255,255,.1)}}
 .trap{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
 .in{animation:in .6s var(--ease) both}@keyframes in{from{opacity:0;transform:translateY(14px)}}
 
@@ -138,9 +132,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <h2 class="title" id="joinTitle" tabindex="-1">Join the waitlist</h2>
 <p class="lede">Join the list now. <span data-mail="We'll email when you can apply.">You can apply when we open near you.</span></p>
 <label class="lab" for="email">Email</label><input class="field" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="you@example.com" aria-describedby="emailErr"><p class="err" id="emailErr" role="alert" hidden></p>
-<label class="lab" for="city">City</label><input class="field" id="city" name="city" autocomplete="address-level2" maxlength="40" placeholder="Where you live" aria-describedby="cityErr cityWhy"><p class="err" id="cityErr" role="alert" hidden></p>
-<p class="small hint" id="cityWhy" data-mail="We'll email when applications open near you.">It tells us where people are waiting.</p>
-<label class="tick" id="tick"><input type="checkbox" id="adult" name="adult"><span>I'm 18 or older.</span></label>
+<fieldset class="more" id="who"><legend class="lab">I'm a</legend><div class="opts" role="radiogroup" aria-label="I'm a"><button type="button" role="radio" data-v="woman" aria-checked="false">Woman</button><button type="button" role="radio" data-v="man" aria-checked="false">Man</button><button type="button" role="radio" data-v="non_binary" aria-checked="false">Non-binary</button></div></fieldset>
+<div class="pair"><div><label class="lab" for="age">Age</label><input class="field" id="age" name="age" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="18+" aria-describedby="ageErr"></div>
+<div><label class="lab" for="city">City</label><input class="field" id="city" name="city" autocomplete="address-level2" maxlength="40" placeholder="Where you live" aria-describedby="cityErr"></div></div>
+<p class="err" id="ageErr" role="alert" hidden></p><p class="err" id="cityErr" role="alert" hidden></p>
+<label class="lab" for="instagram">Instagram <span class="opt">optional, helps your chances</span></label><input class="field" id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="@yourname" aria-describedby="instagramErr"><p class="err" id="instagramErr" role="alert" hidden></p>
 <div class="trap" aria-hidden="true"><label>Leave this empty<input id="trap" name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="small sure" id="sure">Joining the list doesn't guarantee membership.</p>
 <p class="err" id="err" role="alert" hidden></p>
@@ -149,9 +145,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 </form>
 <section class="done" id="done" hidden><p class="line1">Dating for people who say what they want.</p><h2 class="title" id="doneTitle" tabindex="-1">You're on the list.</h2>
 <p class="sub" data-mail="We'll email when applications open near you.">Applications aren't open near you yet. When they are, the application comes first, then a person reviews it.</p>
-<fieldset class="more" id="more"><legend>One more, if you like. It helps us plan invitations. I'm a</legend><div class="opts"><button type="button" data-v="woman" aria-pressed="false">Woman</button><button type="button" data-v="man" aria-pressed="false">Man</button><button type="button" data-v="non_binary" aria-pressed="false">Non-binary</button></div><button class="skip" id="skip" type="button">Skip</button></fieldset>
 <button class="go line" id="share" type="button">Tell a friend</button></section>
-<noscript><p class="small">To join without JavaScript, write to <a href="mailto:hello@zedacin.com">hello@zedacin.com</a> with your city, and tell us you're 18 or older.</p></noscript>
+<noscript><p class="small">To join without JavaScript, write to <a href="mailto:hello@zedacin.com">hello@zedacin.com</a> with your city, your age, and whether you're a woman, a man or non-binary. 18+ only.</p></noscript>
 </div></header>
 <main>
 <section class="wrap idea" aria-labelledby="ideaTitle"><h2 id="ideaTitle">Everyone's thinking it. <em>Hardly anyone says it.</em></h2>
@@ -177,7 +172,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <p class="small">Two made-up people. Tap to change an answer. Nothing here is saved or sent.</p></div></section>
 <div class="wrap">
 <section class="card lav"><h2>We decide who gets in. <em>You decide who gets close.</em></h2>
-<ol class="steps"><li><b>The list</b><span>An email, a city, and that you're 18 or older. That's all we ask for now.</span></li><li><b>The application</b><span>When we open near you, tell us a little about yourself and add a picture. A person reads every one.</span></li><li><b>The approval</b><span>A yes means you're approved. You may still wait for a place.</span></li><li><b>The invitation</b><span>It comes when a place opens. We invite people in small groups, and this is what lets you in.</span></li></ol></section></div>
+<ol class="steps"><li><b>The list</b><span>Email, age, city, and whether you're a woman, a man or non-binary. Instagram if you like. That's all we ask for now.</span></li><li><b>The application</b><span>When we open near you, tell us a little about yourself and add a picture. A person reads every one.</span></li><li><b>The approval</b><span>A yes means you're approved. You may still wait for a place.</span></li><li><b>The invitation</b><span>It comes when a place opens. We invite people in small groups, and this is what lets you in.</span></li></ol></section></div>
 <section class="two" aria-label="A scene"><img src="img/two.webp" alt="" width="1600" height="1100" loading="lazy">
 <div class="talk" id="talk"><p>i want to be tied down.</p><p>as in a relationship?</p><p><em>that too.</em></p></div></section>
 <div class="wrap">
@@ -204,5 +199,5 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <p>Casso is made by <a href="https://zedacin.com/">Zedacin</a>, a proprietorship of Kuvam Sharma, Ludhiana, Punjab, India. For adults, 18+.</p></div></footer>
 <a class="go float" id="float" href="#join">Join the waitlist</a>
 <dialog class="sheet" id="sheet" aria-labelledby="joinTitle"></dialog>
-<script src="casso.js?v=6" defer></script>
+<script src="casso.js?v=7" defer></script>
 </body></html>

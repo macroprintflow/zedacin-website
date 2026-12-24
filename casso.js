@@ -132,54 +132,54 @@ if ("IntersectionObserver" in window) {
 if (location.hash === "#join") { openForm(false); }
 
 const PROBLEM = {
-  adults_only: "Casso is for people who are 18 or older.", invalid_email: "Check your email address", invalid_city: "Write your city in English letters",
-  rate_limited: "Too many sign-ups from this connection. Please try again in an hour.",
+  adults_only: "Casso is for people who are 18 or older.", invalid_age: "Write your age in numbers", invalid_email: "Check your email address", invalid_city: "Write your city in English letters",
+  instagram_invalid: "That doesn't look like an Instagram name", rate_limited: "Too many sign-ups from this connection. Please try again in an hour.",
 };
-const FIELD = { invalid_email: "email", invalid_city: "city" };
-const good = { email: () => /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test($("email").value.trim()), city: () => /^[A-Za-z][A-Za-z .'-]{1,39}$/.test($("city").value.trim()) };
-let busy = false;
+const FIELD = { invalid_email: "email", invalid_city: "city", invalid_age: "age", adults_only: "age", instagram_invalid: "instagram" };
+const val = (id) => $(id).value.trim(), name = () => val("instagram").replace(/^(https?:\/\/)?(www\.)?(instagram\.com\/)?@?|[/?].*$/gi, "");
+/** What is wrong with a field, or nothing. */
+const wrong = {
+  email: () => (/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(val("email")) ? "" : "invalid_email"),
+  age: () => (!/^\d{1,2}$/.test(val("age")) ? "invalid_age" : +val("age") < 18 ? "adults_only" : ""),
+  city: () => (/^[A-Za-z][A-Za-z .'-]{1,39}$/.test(val("city")) ? "" : "invalid_city"),
+  instagram: () => (!name() || /^[a-z0-9._]{1,30}$/i.test(name()) ? "" : "instagram_invalid"),
+};
+const FIELDS = Object.keys(wrong), who = [...$("who").querySelectorAll("[data-v]")];
+let busy = false, gender = null;
 /** The button wakes up when everything is filled in properly. What was typed is never cleared by a problem. */
-const ready = () => { $("send").disabled = busy || !(good.email() && good.city() && $("adult").checked); };
+const ready = () => { $("send").disabled = busy || !gender || FIELDS.some((f) => wrong[f]()); };
 function mark(id, text) { const e = $(id + "Err"); e.textContent = text; e.hidden = !text; if (text) $(id).setAttribute("aria-invalid", "true"); else $(id).removeAttribute("aria-invalid"); }
 function problem(text) { const e = $("err"); e.textContent = text; e.hidden = !text; }
-for (const id of ["email", "city"]) {
-  $(id).addEventListener("input", () => { if (good[id]() || !$(id).value) mark(id, ""); problem(""); ready(); });
-  $(id).addEventListener("blur", () => { if ($(id).value.trim() && !good[id]()) mark(id, PROBLEM["invalid_" + id]); });
+for (const id of FIELDS) {
+  $(id).addEventListener("input", () => { if (id === "age") $(id).value = $(id).value.replace(/\D/g, ""); if (!wrong[id]() || !$(id).value) mark(id, ""); problem(""); ready(); });
+  $(id).addEventListener("blur", () => { if (val(id) && wrong[id]()) mark(id, PROBLEM[wrong[id]()]); });
 }
-$("adult").addEventListener("change", () => { problem(""); ready(); });
-ready(); // a browser can bring back what was typed before
+const choose = (b) => { gender = b ? b.dataset.v : null; who.forEach((x, i) => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = b ? (x === b ? 0 : -1) : i ? -1 : 0; }); problem(""); ready(); };
+who.forEach((b, i) => {
+  b.addEventListener("click", () => choose(b));
+  b.addEventListener("keydown", (e) => { const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return; e.preventDefault(); const next = who[(i + step + who.length) % who.length]; choose(next); next.focus(); });
+});
+choose(null); // a browser can bring back what was typed before
 async function send(fn, body) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
   try { return await fetch(API + fn, { method: "POST", signal: stop.signal, headers: { apikey: KEY, "content-type": "application/json" }, body: JSON.stringify(body) }); } finally { clearTimeout(timer); }
 }
 const from = (new URLSearchParams(location.search).get("s") || "").slice(0, 24) || null; // which of our links this was
-let note = null;
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (busy) return;
-  const email = $("email").value.trim(), city = $("city").value.trim().replace(/\s+/g, " ");
-  if (!good.email()) { mark("email", PROBLEM.invalid_email); return $("email").focus(); }
-  if (!good.city()) { mark("city", PROBLEM.invalid_city); return $("city").focus(); }
-  if (!$("adult").checked) return problem(PROBLEM.adults_only);
+  for (const f of FIELDS) if (wrong[f]()) { mark(f, PROBLEM[wrong[f]()]); return $(f).focus(); }
+  if (!gender) return who[0].focus();
   const b = $("send"); busy = true; ready(); b.textContent = "One moment"; problem("");
   try {
-    const r = await send("web_waitlist_join", { p_email: email, p_city: city, p_adult: true, p_source: from, p_trap: $("trap").value || null });
-    const got = await r.json().catch(() => null);
+    const r = await send("waitlist_join", { p_email: val("email"), p_gender: gender, p_age: +val("age"), p_city: val("city").replace(/\s+/g, " "), p_instagram: name() || null, p_source: from, p_trap: $("trap").value || null });
     if (!r.ok) {
-      const m = got && got.message, at = FIELD[m];
+      const m = ((await r.json().catch(() => null)) || {}).message, at = FIELD[m];
       if (at) { mark(at, PROBLEM[m]); $(at).focus(); } else problem(PROBLEM[m] || "That didn't go through. Please try again.");
       return;
     }
-    note = got; show("done"); $("doneTitle").focus({ preventScroll: true }); $("form").reset(); stage.show(1, true);
+    show("done"); $("doneTitle").focus({ preventScroll: true }); $("form").reset(); choose(null); stage.show(1, true);
   } catch { problem("That didn't go through. Check your connection and try again."); } finally { busy = false; b.textContent = "Join the waitlist"; ready(); }
-});
-$("skip").addEventListener("click", () => { note = null; $("more").hidden = true; $("share").focus({ preventScroll: true }); });
-for (const b of $("more").querySelectorAll("[data-v]")) b.addEventListener("click", async () => {
-  if (!note) return;
-  const id = note; note = null;
-  b.setAttribute("aria-pressed", "true");
-  try { const r = await send("web_waitlist_note", { p_id: id, p_gender: b.dataset.v }); if (!r.ok) throw 0; $("more").querySelector("legend").textContent = "Thank you. That's everything."; $("skip").hidden = true; for (const x of $("more").querySelectorAll("[data-v]")) if (x !== b) x.disabled = true; }
-  catch { note = id; b.setAttribute("aria-pressed", "false"); }
 });
 $("share").addEventListener("click", async () => {
   const link = "https://casso.zedacin.com/?s=friend", b = $("share");
