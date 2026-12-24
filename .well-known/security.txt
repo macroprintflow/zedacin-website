@@ -1,0 +1,5 @@
+# Found a way into something of ours? Tell us first and we'll answer within 3 days.
+Contact: mailto:hello@zedacin.com
+Expires: 2027-12-23T18:30:00.000Z
+Preferred-Languages: en
+Canonical: https://zedacin.com/.well-known/security.txt
