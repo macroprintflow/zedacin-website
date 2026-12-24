@@ -3,9 +3,6 @@
 (() => {
 const API = "https://qqyynunyxicsokupdava.supabase.co/rest/v1/rpc/", KEY = "sb_publishable_cnxG1HY-8BSa9Htl_I4KpA_TfPK0WU4";
 const $ = (id) => document.getElementById(id);
-/* Turn this on only once our emails really arrive. Until then the page doesn't promise one (the app reads the same choice from the server: email_ready). */
-const EMAIL_READY = false;
-if (EMAIL_READY) for (const e of document.querySelectorAll("[data-mail]")) e.textContent = e.dataset.mail;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
@@ -181,6 +178,19 @@ $("form").addEventListener("submit", async (e) => {
     show("done"); $("doneTitle").focus({ preventScroll: true }); $("form").reset(); choose(null); stage.show(1, true);
   } catch { problem("That didn't go through. Check your connection and try again."); } finally { busy = false; b.textContent = "Join the waitlist"; ready(); }
 });
+/* The link at the bottom of our emails: casso.zedacin.com/#leave=... Nothing is deleted until the button is pressed. */
+const ticket = (/^#leave=([0-9a-f-]{36})$/i.exec(location.hash) || [])[1], bye = $("leave");
+if (ticket) {
+  history.replaceState(null, "", location.pathname + location.search); bye.showModal ? bye.showModal() : bye.setAttribute("open", "");
+  $("leaveNo").addEventListener("click", () => bye.close());
+  $("leaveYes").addEventListener("click", async () => {
+    const b = $("leaveYes"), err = $("leaveErr"); b.disabled = true; b.textContent = "One moment"; err.hidden = true;
+    try {
+      if (!(await send("waitlist_leave", { p_token: ticket })).ok) throw 0;
+      $("leaveTitle").textContent = "Done. You're off the list."; $("leaveText").textContent = "Your application is deleted. We won't email you again."; b.hidden = true; $("leaveNo").textContent = "Close"; $("leaveTitle").focus();
+    } catch { err.textContent = "That didn't go through. Check your connection and try again."; err.hidden = false; b.disabled = false; b.textContent = "Take me off"; }
+  });
+}
 $("share").addEventListener("click", async () => {
   const link = "https://casso.zedacin.com/?s=friend", b = $("share");
   if (navigator.share) { try { await navigator.share({ title: "Casso", text: "Dating for people who say what they want.", url: link }); } catch { /* closed without sharing */ } return; }
