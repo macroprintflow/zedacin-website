@@ -70,7 +70,14 @@ h1 em{display:block;font-size:1.13em;line-height:1.02;color:var(--pink);letter-s
 
 /* The rest */
 .wrap{max-width:1216px;margin:0 auto;padding:0 var(--side)}
-.say{padding-top:84px}.say p{margin-top:24px;font-size:clamp(19px,2vw,24px);line-height:1.42;letter-spacing:-.018em;color:var(--mute);max-width:34em;text-wrap:pretty}
+.idea{padding-top:84px}.idea>p{margin-top:22px;font-size:clamp(19px,2vw,24px);line-height:1.42;letter-spacing:-.018em;color:#D8D2DC;max-width:32em;text-wrap:pretty}.idea>p+p{margin-top:14px}
+.us{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:clamp(40px,5vw,64px)}.us div{border-top:1px solid rgba(255,255,255,.22);padding-top:16px}.us dt{font-weight:500;font-size:21px;line-height:1.25;letter-spacing:-.022em;margin-bottom:8px}.us dd{color:var(--mute);text-wrap:pretty}
+.tales{padding-top:112px}.strip{display:flex;gap:16px;margin-top:clamp(30px,4vw,52px);padding:0 max(var(--side),calc((100vw - 1216px)/2 + var(--side))) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(var(--side),calc((100vw - 1216px)/2 + var(--side)));scrollbar-width:none;-webkit-overflow-scrolling:touch}.strip::-webkit-scrollbar{display:none}
+.strip li{flex:none;width:min(74vw,340px);scroll-snap-align:start}.strip img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:26px;background:#18161D}.strip p{margin-top:14px;color:#D8D2DC;line-height:1.4;padding-right:12px;text-wrap:pretty}
+.yours div{aspect-ratio:4/5;border-radius:26px;background:var(--lav);color:var(--ink);padding:28px 24px 24px;display:flex;flex-direction:column;justify-content:space-between}.yours b{font-family:var(--q);font-weight:400;font-size:clamp(36px,9.6vw,46px);line-height:1.06;letter-spacing:-.02em}.yours b em{display:block;color:#582C80;font-size:1.16em;line-height:1}.yours .go{background:var(--ink);color:#fff}@media(hover:hover){.yours .go:not([disabled]):hover{background:#000}}
+.made{margin-top:22px}
+.float{position:fixed;z-index:5;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));width:auto;padding:0 30px;height:52px;white-space:nowrap;transform:translate(-50%,90px);opacity:0;visibility:hidden;box-shadow:0 10px 34px rgba(0,0,0,.55);transition:transform .4s var(--ease),opacity .25s,visibility 0s .4s}.float.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .4s var(--ease),opacity .25s}.float.on:active{transform:translate(-50%,0) scale(.97)}
+.sheet{width:min(100%,500px);max-width:none;max-height:92svh;margin:auto auto 0;border:0;padding:18px 24px calc(24px + env(safe-area-inset-bottom));border-radius:32px 32px 0 0;background:#15111B;color:var(--white);overflow:auto}.sheet::backdrop{background:rgba(0,0,0,.66)}.sheet[open]{animation:in .4s var(--ease)}
 .two{position:relative;margin-top:88px;height:min(62vw,900px);overflow:hidden}
 .two img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .two::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#000 92%),linear-gradient(90deg,#000 0,transparent 10%,transparent 90%,#000 100%)}
@@ -99,12 +106,14 @@ h1 em{display:block;font-size:1.13em;line-height:1.02;color:var(--pink);letter-s
 footer{border-top:1px solid rgba(255,255,255,.13);color:var(--dim);font-size:14.5px;padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
 footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a{display:inline-block;padding:7px 0;color:#CFC8D3;text-decoration:none}footer nav a:hover{text-decoration:underline}
 @media(max-width:760px){
- .say{padding-top:64px}.two{margin-top:60px;height:132vw}.talk{bottom:14px}
+ .idea{padding-top:64px}.us{grid-template-columns:1fr;gap:24px}.tales{padding-top:84px}.two{margin-top:60px;height:132vw}.talk{bottom:14px}
  .card{margin:84px -12px 0;border-radius:32px}.steps{grid-template-columns:1fr;gap:24px}.unsaid{padding-top:76px;grid-template-columns:1fr}
  .sees{padding-top:88px}.seen{grid-template-columns:1fr}.groups div{grid-template-columns:1fr}.seen figure{max-width:300px;margin:0 auto}.qa div{grid-template-columns:1fr}.again{padding:96px 0 84px}
 }
 @media(max-height:600px) and (max-width:760px){.hero{min-height:520px}.what{margin:10px 0 14px}.panel{padding-bottom:14px}}
 @media(min-width:900px){
+ .float{left:auto;right:36px;bottom:32px;transform:translateY(90px)}.float.on{transform:none}.float.on:active{transform:scale(.97)}
+ .sheet{margin:auto;border-radius:32px;padding:22px 32px 30px}
  :root{--side:48px}
  .still{left:auto;right:4%;top:-12%;width:50%;height:120%}
  .bar{padding-top:36px}.bar img{width:152px}
@@ -121,7 +130,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <div class="bar"><img src="img/casso.png" width="1200" height="238" alt="Casso"><b aria-label="For adults, 18 and over">18+</b></div>
 <div class="panel">
 <section id="hello"><h1>Dating for people who <em>say what they want.</em></h1>
-<p class="what">Casso is a dating app for adults who care about compatibility. All of it.</p>
+<p class="what">A dating app for the thing you nearly didn't say. Romantic, kinky, serious, or all three.</p>
 <div class="row"><a class="go" id="open" href="#join">Join the waitlist</a><p class="by">Membership by approval</p></div></section>
 <form class="join" id="form" novalidate hidden>
 <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -145,6 +154,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <noscript><p class="small">To join without JavaScript, write to <a href="mailto:hello@zedacin.com">hello@zedacin.com</a> with your city, and tell us you're 18 or older.</p></noscript>
 </div></header>
 <main>
+<section class="wrap idea" aria-labelledby="ideaTitle"><h2 id="ideaTitle">Everyone's thinking it. <em>Hardly anyone says it.</em></h2>
+<p>So you both go home and wonder. Was that a hint? Should you have asked? Three months later it turns out you wanted the same thing.</p>
+<p>Casso is a dating app built around the asking. You say what you'd like early, in private, to someone who's doing the same.</p>
+<dl class="us"><div><dt>What we are</dt><dd>A dating app for adults. Come for romance, for kink, for something that lasts, or for someone who wants all three.</dd></div>
+<div><dt>What we're not</dt><dd>Five hundred strangers to swipe through while the kettle boils. A person reads every application, and we invite people in small groups.</dd></div>
+<div><dt>What we're strict about</dt><dd>Being 18. Being kind. Taking a no the first time.</dd></div></dl></section>
+<section class="tales" aria-labelledby="talesTitle"><div class="wrap"><h2 id="talesTitle">Somebody said what they wanted. <em>This is what happened next.</em></h2></div>
+<ul class="strip" tabindex="0" aria-label="Small stories, swipe for more">
+<li><img src="img/s-note.webp" width="720" height="900" loading="lazy" alt="A note taped to the door of flat 4B: Dear 4B, we are happy for you. But it is a Tuesday. 3B."><p>3B has since bought noise-cancelling headphones.</p></li>
+<li><img src="img/s-nice.webp" width="720" height="900" loading="lazy" alt="Two people face to face. Don't be nice. In general? For the next hour."><p>He said sorry eleven minutes in. They had to start again.</p></li>
+<li><img src="img/s-list.webp" width="720" height="900" loading="lazy" alt="A packing list for a weekend away: charger, sunscreen, good underwear and rope, all ticked. Tent is crossed out."><p>The rope is for the luggage. Probably.</p></li>
+<li><img src="img/s-good.webp" width="720" height="900" loading="lazy" alt="A man in warm light. Halfway through, he stopped and asked: still good?"><p>She'd forgotten her own name. She said yes.</p></li>
+<li><img src="img/s-bed.webp" width="720" height="900" loading="lazy" alt="A newspaper ad: For sale. One bed. Barely slept in. Solid teak. Four posts, one loose. Ask for flat 4B."><p>Only selling because 3B started clapping.</p></li>
+<li class="yours"><div><b>So what did <br>you <em>nearly say?</em></b><a class="go" href="#join">Join the waitlist</a></div></li></ul>
+<p class="wrap small made">We made these up. If one sounds familiar, that's between you and your neighbours.</p></section>
 <section class="wrap unsaid" aria-labelledby="unsaidTitle"><div><h2 id="unsaidTitle">You each answer in private. <em>Only a shared yes shows up in chat.</em></h2>
 <p>We call it Unsaid. Yes, maybe or no, one topic at a time. If you and a match both say yes to the same thing, you get somewhere to start talking. What happens next is another question.</p></div>
 <div class="demo" id="demo"><div class="ans" role="radiogroup" aria-label="Strictly Speaking's answer"><small>Strictly Speaking</small><b>Blindfolds</b><span><button type="button" role="radio" aria-checked="true">Yes</button><button type="button" role="radio" aria-checked="false">Maybe</button><button type="button" role="radio" aria-checked="false">No</button></span></div>
@@ -154,8 +178,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <div class="wrap">
 <section class="card lav"><h2>We decide who gets in. <em>You decide who gets close.</em></h2>
 <ol class="steps"><li><b>The list</b><span>An email, a city, and that you're 18 or older. That's all we ask for now.</span></li><li><b>The application</b><span>When we open near you, tell us a little about yourself and add a picture. A person reads every one.</span></li><li><b>The approval</b><span>A yes means you're approved. You may still wait for a place.</span></li><li><b>The invitation</b><span>It comes when a place opens. We invite people in small groups, and this is what lets you in.</span></li></ol></section></div>
-<section class="wrap say"><h2>What you're into belongs in the <em>compatibility conversation.</em></h2>
-<p>People can be kinky, romantic, curious and deeply committed. Dating profiles rarely give all four a place in the same sentence. Casso can.</p></section>
 <section class="two" aria-label="A scene"><img src="img/two.webp" alt="" width="1600" height="1100" loading="lazy">
 <div class="talk" id="talk"><p>i want to be tied down.</p><p>as in a relationship?</p><p><em>that too.</em></p></div></section>
 <div class="wrap">
@@ -180,5 +202,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 </div></main>
 <footer><div class="wrap"><nav><a href="terms.html">Terms</a><a href="casso-privacy.html">Privacy</a><a href="guidelines.html">Guidelines</a><a href="child-safety.html">Child safety</a><a href="delete-account.html">Delete account</a></nav>
 <p>Casso is made by <a href="https://zedacin.com/">Zedacin</a>, a proprietorship of Kuvam Sharma, Ludhiana, Punjab, India. For adults, 18+.</p></div></footer>
-<script src="casso.js?v=5" defer></script>
+<a class="go float" id="float" href="#join">Join the waitlist</a>
+<dialog class="sheet" id="sheet" aria-labelledby="joinTitle"></dialog>
+<script src="casso.js?v=6" defer></script>
 </body></html>

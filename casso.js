@@ -106,11 +106,29 @@ const smile = () => { hero.classList.add("smiled"); stage.show(1, true); };
 setTimeout(smile, calm ? 0 : 1500);
 if (canvas.isConnected && !calm) addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") stage.drag((e.clientX / innerWidth - 0.5) * 40); });
 
-/* Three states of the first screen. The link in the Instagram bio opens the form at once (#join). */
-const show = (id) => { for (const x of ["hello", "form", "done"]) { const el = $(x); el.hidden = x !== id; el.classList.toggle("in", x === id); } hero.classList.toggle("open", id !== "hello"); stage.back(id !== "hello"); dispatchEvent(new Event("resize")); };
-function openForm(focus) { if ($("done").hidden) show("form"); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); if (focus) $("joinTitle").focus({ preventScroll: true }); }
+/* Three states of the first screen. The link in the Instagram bio opens the form at once (#join).
+   Further down the page the same form opens in a sheet, so nobody loses their place. */
+const sheet = $("sheet"), panel = $("form").parentNode;
+const show = (id) => {
+  for (const x of ["hello", "form", "done"]) { const el = $(x); if (sheet.open && x === "hello") continue; el.hidden = x !== id; el.classList.toggle("in", x === id); }
+  if (sheet.open) return;
+  hero.classList.toggle("open", id !== "hello"); stage.back(id !== "hello"); dispatchEvent(new Event("resize"));
+};
+function openForm(focus) {
+  const state = $("done").hidden ? "form" : "done";
+  if (sheet.showModal && scrollY > hero.offsetHeight * 0.6) { sheet.append($("form"), $("done")); sheet.showModal(); show(state); }
+  else { show(state); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }
+  if (focus) $(state === "form" ? "joinTitle" : "doneTitle").focus({ preventScroll: true });
+}
+sheet.addEventListener("close", () => { const y = scrollY; panel.append($("form"), $("done")); show($("done").hidden ? "hello" : "done"); scrollTo({ top: y, behavior: "instant" }); });
+sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
 for (const a of document.querySelectorAll('a[href="#join"]')) a.addEventListener("click", (e) => { e.preventDefault(); openForm(true); });
-$("back").addEventListener("click", () => { show("hello"); $("open").focus({ preventScroll: true }); });
+$("back").addEventListener("click", () => { if (sheet.open) return sheet.close(); show("hello"); $("open").focus({ preventScroll: true }); });
+/* A small Join button stays in reach, except where there already is one on screen. */
+if ("IntersectionObserver" in window) {
+  const near = new Set(), o = new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? near.add(e.target) : near.delete(e.target); $("float").classList.toggle("on", !near.size); });
+  for (const e of [hero, ...document.querySelectorAll(".yours, .again")]) o.observe(e);
+}
 if (location.hash === "#join") { openForm(false); }
 
 const PROBLEM = {
