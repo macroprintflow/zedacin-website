@@ -182,7 +182,7 @@ $("form").addEventListener("submit", async (e) => {
       return;
     }
     thank((await r.json().catch(() => null)) || {});
-    show("done"); $("doneTitle").focus({ preventScroll: true }); $("form").reset(); choose(null); stage.show(1, true);
+    show("done"); scrollTo({ top: 0, behavior: "instant" }); $("doneTitle").focus({ preventScroll: true }); $("form").reset(); choose(null); stage.show(1, true);
   } catch { problem("That didn't go through. Check your connection and try again."); } finally { busy = false; b.textContent = "Join the waitlist"; ready(); }
 });
 /* The link at the bottom of our emails: casso.zedacin.com/#leave=... Nothing is deleted until the button is pressed. */
