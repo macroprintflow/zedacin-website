@@ -164,7 +164,7 @@ for (const b of $("more").querySelectorAll("[data-v]")) b.addEventListener("clic
   catch { note = id; b.setAttribute("aria-pressed", "false"); }
 });
 $("share").addEventListener("click", async () => {
-  const link = "https://zedacin.com/casso?s=friend", b = $("share");
+  const link = "https://casso.zedacin.com/?s=friend", b = $("share");
   if (navigator.share) { try { await navigator.share({ title: "Casso", text: "Dating for people who say what they want.", url: link }); } catch { /* closed without sharing */ } return; }
   try { await navigator.clipboard.writeText(link); b.textContent = "Link copied"; } catch { b.textContent = link; }
 });
