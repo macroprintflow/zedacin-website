@@ -163,7 +163,7 @@ async function send(fn, body) {
 }
 /** After applying: what the server has to say to this person, if anything. */
 function thank({ offer: o }) {
-  $("doneTitle").textContent = o ? o.title : "Application received.";
+  $("doneTitle").textContent = o ? o.title : "You're on the list.";
   $("gift").hidden = !o;
   if (!o) return;
   $("was").hidden = $("wasSaid").hidden = !o.was;
