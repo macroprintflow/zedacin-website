@@ -208,7 +208,7 @@ $("share").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(link); b.textContent = "Link copied"; } catch { b.textContent = link; }
 });
 
-/* Unsaid, tried out by two made-up people. Nothing here is kept or sent. */
+/* Unsaid, tried out with two sample answers. Nothing here is kept or sent. */
 const people = [...$("demo").querySelectorAll('[role="radiogroup"]')];
 const both = () => { const yes = people.every((g) => g.querySelector('[aria-checked="true"]').textContent === "Yes"); $("both").hidden = !yes; $("none").hidden = yes; };
 for (const g of people) {
