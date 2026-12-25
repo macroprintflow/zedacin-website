@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://qqyynunyxicsokupdava.supabase.co; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Casso: Dating for people who say what they want</title>
-<meta name="description" content="Casso is a dating app for adults who say what they want. Join the waitlist. Membership by approval. 18+.">
+<meta name="description" content="An approval-based dating app for adults who say what they want. Every member is checked with a live selfie and a government ID. Mutual matches only. 18+.">
 <link rel="canonical" href="https://casso.zedacin.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Casso"><meta property="og:title" content="Dating for people who say what they want."><meta property="og:description" content="Casso is a dating app for adults. Join the waitlist. Membership by approval."><meta property="og:image" content="https://casso.zedacin.com/img/casso-share.jpg"><meta property="og:url" content="https://casso.zedacin.com/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Casso"><meta property="og:title" content="Dating for people who say what they want."><meta property="og:description" content="An approval-based dating app for adults who say what they want. Mutual matches only. 18+."><meta property="og:image" content="https://casso.zedacin.com/img/casso-share.jpg"><meta property="og:url" content="https://casso.zedacin.com/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/casso-icon.png"><link rel="apple-touch-icon" href="img/casso-icon.png"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark">
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/casso-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/w1.webp" as="image">
 <style>
@@ -39,6 +39,12 @@ h1 em{display:block;font-size:1.13em;line-height:1.02;color:var(--pink);letter-s
 .what{margin:14px 0 20px;max-width:32ch;color:#E3DED6}
 .go{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border:0;border-radius:28px;background:#fff;color:#0A090D;font:500 17px/1 var(--sans);letter-spacing:-.014em;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--ease),background .2s,opacity .2s}
 .go:active{transform:scale(.97)}.go[disabled]{background:#28252E;color:#AAA4B4;cursor:default}@media(hover:hover){.go:not([disabled]):hover{background:#EDE9F2}}
+/* Store buttons and launch wording. While a store link is still "#", its button doesn't show. With the first real link the page changes over by itself. */
+.stores{display:flex;gap:10px}.store{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:148px;height:58px;padding:0 20px;border-radius:29px;background:#fff;color:#0A090D;text-decoration:none;font:500 18px/1 var(--sans);letter-spacing:-.018em;white-space:nowrap;transition:transform .25s var(--ease),background .2s}.store small{font-size:11.5px;letter-spacing:0;opacity:.72}.store img{height:40px;width:auto}
+.store:active{transform:scale(.97)}@media(hover:hover){.store:hover{background:#EDE9F2}}
+.store[href="#"],.live,.wait{display:none!important}
+:root:has(.hero .store[href^="https"]) .live{display:revert!important}:root:has(.hero .store[href^="https"]) .pre{display:none!important}
+:root:has(.hero .store[href^="https"]):has(.hero .store[href="#"]) .wait{display:block!important}.wait{margin-top:14px;text-align:center;font-size:15px;color:var(--mute)}
 .by{margin-top:13px;text-align:center;font-size:15px;color:var(--mute)}
 .join .title,.done .title{font-family:var(--q);font-weight:400;font-size:clamp(29px,7.8vw,40px);line-height:1.1;letter-spacing:-.02em}
 .join .title em,.done .title em{color:var(--pink);font-size:1.12em}
@@ -98,7 +104,7 @@ h1 em{display:block;font-size:1.13em;line-height:1.02;color:var(--pink);letter-s
 .qa{margin-top:clamp(28px,4vw,52px)}
 .qa div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 48px;padding:22px 0;border-top:1px solid rgba(255,246,230,.18)}
 .qa dt{font-weight:500;font-size:21px;line-height:1.28;letter-spacing:-.022em}.qa dd{color:#D3D0CA;max-width:52ch}
-.again{padding:116px 0 104px;text-align:center}.again em{display:block;color:var(--pink);font-size:clamp(84px,15vw,190px);line-height:1}.again p{font-family:var(--q);font-weight:400;font-size:clamp(20px,2.3vw,28px);letter-spacing:-.02em;margin-top:18px}.again .go{width:auto;display:inline-flex;padding:0 36px;margin-top:30px}
+.again{padding:116px 0 104px;text-align:center}.again em{display:block;color:var(--pink);font-size:clamp(84px,15vw,190px);line-height:1}.again p{font-family:var(--q);font-weight:400;font-size:clamp(20px,2.3vw,28px);letter-spacing:-.02em;margin-top:18px}.again .go{width:auto;display:inline-flex;padding:0 36px;margin-top:30px}.again .stores{justify-content:center;max-width:380px;margin:30px auto 0}.again .by2{font-family:var(--sans);font-size:15px;color:var(--mute);letter-spacing:-.01em;margin-top:16px}
 footer{border-top:1px solid rgba(255,255,255,.13);color:var(--dim);font-size:14.5px;padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
 footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a{display:inline-block;padding:7px 0;color:#CBC5BC;text-decoration:none}footer nav a:hover{text-decoration:underline}
 @media(max-width:760px){
@@ -117,7 +123,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
  .hero.open{align-items:center}.hero.open .panel{top:0;transform:none;padding:130px var(--side) 40px}
  .panel>*{margin-inline:0;max-width:540px}.join,.done{max-width:460px}
  h1{font-size:min(6.6vw,11.5vh,92px)}.what{font-size:20px;line-height:1.45;margin:24px 0 32px}
- #hello .row{display:flex;align-items:center;gap:22px}#hello .go{width:auto;padding:0 38px}.by{margin:0;font-size:16px}
+ #hello .row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}#hello .store{flex:none}.wait{text-align:left;width:100%;margin-top:0}#hello .go{width:auto;padding:0 38px}.by{margin:0;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.in{animation:none}.js .talk p,.js h1 em{opacity:1;transform:none;transition:none}}
 </style></head><body>
@@ -127,7 +133,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <div class="panel">
 <section id="hello"><h1>Dating for people who <em>say what they want.</em></h1>
 <p class="what">A dating app for the thing you nearly didn't say. Romantic, spontaneous, serious, or all three.</p>
-<div class="row"><a class="go" id="open" href="#join">Join the waitlist</a><p class="by">Membership by approval</p></div></section>
+<div class="row">
+<!-- LAUNCH: swap the two href="#" below for the real store links. Nothing else needs to change: each button appears when its link starts with https,
+     the ones at the bottom of the page copy these, and the waitlist stays only for the store that is still missing.
+     App Store:   https://apps.apple.com/app/id6852059168
+     Google Play: https://play.google.com/store/apps/details?id=com.zedacin.casso
+     Apple and Google only allow their own badge artwork: put <img src="img/..." alt="Download on the App Store"> inside the link in place of the words. -->
+<div class="stores"><a class="store" data-store="apple" href="#"><small>Download on the</small>App Store</a><a class="store" data-store="google" href="#"><small>Get it on</small>Google Play</a></div>
+<a class="go pre" id="open" href="#join">Join the waitlist</a><p class="by">Membership by approval</p><p class="wait">Not on your phone's store yet? <a href="#join" data-form>Join the waitlist</a></p></div></section>
 <form class="join" id="form" novalidate hidden>
 <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
 <p class="line1">Dating for people who say what they want.</p>
@@ -164,19 +177,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <li><img src="img/s-drink.webp" width="720" height="900" loading="lazy" alt="One drink, she said. Nobody said what size. Three cocktail glasses, each larger than the last."><p>She kept her word. Technically.</p></li>
 <li><img src="img/s-cafe.webp" width="720" height="900" loading="lazy" alt="The café was closing. We ordered again. Two steaming cups."><p>They've started putting the chairs up.</p></li>
 <li><img src="img/s-typing.webp" width="720" height="900" loading="lazy" alt="He's typing. He has been since Tuesday."><p>It had better be good.</p></li>
-<li><img src="img/s-share.webp" width="720" height="900" loading="lazy" alt="We said we'd share. Two cherries, one of them bitten."><p>One of us lied.</p></li>
-<li class="yours"><div><b>So what did <br>you <em>nearly say?</em></b><a class="go" href="#join">Join the waitlist</a></div></li></ul>
+<li><img src="img/s-share.webp" width="720" height="900" loading="lazy" alt="We said we'd share. Two cherries on one stem, one with a bite taken."><p>The other one is still counting.</p></li>
+<li class="yours"><div><b>So what did <br>you <em>nearly say?</em></b><a class="go" href="#join"><span class="pre">Join the waitlist</span><span class="live">Get the app</span></a></div></li></ul>
 <p class="wrap small made">Short stories, written by us. If one sounds familiar, that's between you and them.</p></section>
 <section class="wrap unsaid" aria-labelledby="unsaidTitle"><div><h2 id="unsaidTitle">You each answer in private. <em>Only a shared yes shows up in chat.</em></h2>
-<p>We call it Unsaid. Yes, maybe or no, one topic at a time. Some are playful, some are serious—or deeply personal. If you and a match both say yes to the same thing, you get somewhere to start talking. What happens next is another question.</p></div>
-<div class="demo" id="demo"><div class="ans" role="radiogroup" aria-label="Strictly Speaking's answer"><small>Strictly Speaking</small><b>Late-night voice notes</b><span><button type="button" role="radio" aria-checked="true">Yes</button><button type="button" role="radio" aria-checked="false">Maybe</button><button type="button" role="radio" aria-checked="false">No</button></span></div>
-<div class="ans" role="radiogroup" aria-label="Unfinished Priorities's answer"><small>Unfinished Priorities</small><b>Late-night voice notes</b><span><button type="button" role="radio" aria-checked="true">Yes</button><button type="button" role="radio" aria-checked="false">Maybe</button><button type="button" role="radio" aria-checked="false">No</button></span></div>
-<div class="chat" aria-live="polite"><small>In their chat</small><div class="both" id="both"><i>One thing you both said yes to</i> <b>Late-night voice notes</b></div><p class="none" id="none" hidden>Nothing shows. Nobody is told what the other one picked.</p></div>
+<p>We call it Unsaid. Yes, maybe or no, one topic at a time. Some are playful, some are serious—or deeply personal. If you and a match both say yes to the same thing, you get somewhere to start talking. Where it goes from there is up to both of you.</p></div>
+<div class="demo" id="demo"><div class="ans" role="radiogroup" aria-label="Strictly Speaking's answer"><small>Strictly Speaking</small><b>Long walks, no plan</b><span><button type="button" role="radio" aria-checked="true">Yes</button><button type="button" role="radio" aria-checked="false">Maybe</button><button type="button" role="radio" aria-checked="false">No</button></span></div>
+<div class="ans" role="radiogroup" aria-label="Unfinished Priorities's answer"><small>Unfinished Priorities</small><b>Long walks, no plan</b><span><button type="button" role="radio" aria-checked="true">Yes</button><button type="button" role="radio" aria-checked="false">Maybe</button><button type="button" role="radio" aria-checked="false">No</button></span></div>
+<div class="chat" aria-live="polite"><small>In their chat</small><div class="both" id="both"><i>One thing you both said yes to</i> <b>Long walks, no plan</b></div><p class="none" id="none" hidden>Nothing shows. Nobody is told what the other one picked.</p></div>
 <p class="small">A sample of how it works. Tap to change an answer. Nothing here is saved or sent.</p></div></section>
 <div class="wrap">
 <section class="card lav"><h2>We decide who gets in. <em>You decide who gets close.</em></h2>
-<ol class="steps"><li><b>You join the list</b><span>Email, age, city, and whether you're a woman, a man or non-binary. Instagram if you like. It helps.</span></li><li><b>You finish in the app</b><span>We email you when it's ready. A few answers, one photo, a live selfie and a government ID check. Every member is a verified real person. Nobody gets in without both checks.</span></li><li><b>We read it</b><span>A person does, not a computer. You can build your whole profile meanwhile. Nobody sees it yet.</span></li><li><b>Yes or no</b><span>You get the answer either way. A yes publishes your profile, and you see who's around.</span></li></ol></section></div>
-<section class="two" aria-label="A scene"><img src="img/two.webp" alt="" width="1600" height="1100" loading="lazy">
+<ol class="steps"><li class="live"><b>You get the app</b><span>Sign in with your email, Google or Apple. Then a few quick answers about you.</span></li><li class="pre"><b>You join the list</b><span>Email, age, city, and whether you're a woman, a man or non-binary. Instagram if you like. It helps.</span></li><li><b><span class="pre">You finish in the app</span><span class="live">We check you're you</span></b><span><span class="pre">We email you when it's ready. A few answers, one</span><span class="live">One</span> photo, a live selfie and a government ID check. Every member is a verified real person. Nobody gets in without both checks.</span></li><li><b>We read it</b><span>A person does, not a computer. You can build your whole profile meanwhile. Nobody sees it yet.</span></li><li><b>Yes or no</b><span>You get the answer either way. A yes publishes your profile, and you see who's around.</span></li></ol></section></div>
+<section class="two" aria-label="A scene"><picture><source media="(max-width:760px)" srcset="img/cups-m.webp"><img src="img/cups.webp" alt="Two coffee cups made of silk thread, side by side, their steam winding together" width="1600" height="1100" loading="lazy"></picture>
 <div class="talk" id="talk"><p>coffee turned into dinner.</p><p>same place friday?</p><p><em>i'm in.</em></p></div></section>
 <div class="wrap">
 <section class="sees"><div class="seen"><div><h2>Say what you want. <em>Keep your name out of it.</em></h2>
@@ -185,26 +198,26 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <div><dt>Shared in chat</dt><dd>A topic you both said yes to. Whatever you send.</dd></div>
 <div><dt>What members don't see</dt><dd>Your real name, number, email, work, Instagram, ID or exact place.</dd></div>
 <div class="team"><dt>What our team sees</dt><dd>Your application, with your photo beside your selfie. Any profile photo, beside your selfie, before it goes up. If someone reports a message, that one message and the profile of the person who wrote it. We can't open the rest of a chat.</dd></div></dl></div>
-<figure><img src="img/profile4.webp" width="786" height="1704" alt="Sample member profile in the app: a privacy alias and age, one line in their own words, a mood, and what they are into, with what you share lit up." loading="lazy"><figcaption class="small">Sample member profile, as another verified member sees it.</figcaption></figure></div>
+<figure><img src="img/profile5.webp" width="786" height="1704" alt="Sample member profile in the app: a privacy alias and age, one line in their own words, a mood, and what they enjoy, with what you share lit up." loading="lazy"><figcaption class="small">Sample member profile, as another verified member sees it.</figcaption></figure></div>
 </section>
 <section class="card pink"><h2>Fair questions.</h2><dl class="qa">
-<div><dt>Does joining mean I'm in?</dt><dd>Not yet. It holds your place. You finish your application in the app, a person reads it, and we tell you yes or no.</dd></div>
+<div><dt>Does joining mean I'm in?</dt><dd>Not yet. <span class="pre">It holds your place. </span>You finish your application in the app, a person reads it, and we tell you yes or no.</dd></div>
 <div><dt>Is everyone real?</dt><dd>Yes. Every member passes a live selfie check and a government ID check, which also confirms they're 18 or over, and a person on our team reads each application. No bots and no invented members.</dd></div>
 <div><dt>Are chats private?</dt><dd>They're end-to-end encrypted. Messages, photos and voice notes open only on the two phones in the chat. If one of you reports a message, that phone sends us that one message, with the profile of the person who wrote it. <a href="casso-privacy.html#your-chats">Details</a></dd></div>
 <div><dt>Can anyone write to me?</dt><dd>No. A chat opens only when you've both said yes to each other.</dd></div>
-<div><dt>Does joining say I'm up for anything?</dt><dd>No. You can want a relationship, love to flirt, and still turn down an invitation. A yes is only ever a yes to the thing you were asked.</dd></div>
-<div><dt>How will I know?</dt><dd>By email. One now, one when the app is ready for you, and one with the answer to your application, whether it's a yes or a no.</dd></div>
-<div><dt>Can I skip the list?</dt><dd>No. A person reads every application first.</dd></div>
-<div><dt>What does it cost?</dt><dd>The waitlist is free. Some memberships will be paid. You'll see the price, how long it lasts and how it renews before you pay anything.</dd></div>
+<div><dt>Does joining commit me to anything?</dt><dd>No. You can want a relationship, enjoy a good conversation, and still turn down an invitation. A yes is only ever a yes to the thing you were asked.</dd></div>
+<div><dt>How will I know?</dt><dd>By email. <span class="pre">One now, one when the app is ready for you, and one with the answer</span><span class="live">We write to you with the answer</span> to your application, whether it's a yes or a no.</dd></div>
+<div><dt><span class="pre">Can I skip the list?</span><span class="live">Can I skip the approval?</span></dt><dd>No. A person reads every application first.</dd></div>
+<div><dt>What does it cost?</dt><dd><span class="pre">The waitlist is free.</span><span class="live">Applying is free.</span> Some memberships will be paid. You'll see the price, how long it lasts and how it renews before you pay anything.</dd></div>
 <div><dt>Who do I ask?</dt><dd><!--email_off--><a href="mailto:hello@zedacin.com">hello@zedacin.com</a><!--/email_off-->, or <a href="https://www.instagram.com/casso.app/">@casso.app</a> on Instagram.</dd></div></dl></section>
-<section class="again"><em>start with a shared yes.</em><p>Dating for people who say what they want.</p><a class="go" href="#join" data-open>Join the waitlist</a></section>
+<section class="again"><em>start with a shared yes.</em><p>Dating for people who say what they want.</p><div class="stores"><a class="store" data-store="apple" href="#"><small>Download on the</small>App Store</a><a class="store" data-store="google" href="#"><small>Get it on</small>Google Play</a></div><a class="go pre" href="#join" data-open>Join the waitlist</a><p class="by2">Membership by approval. 18+ only.</p></section>
 </div></main>
 <footer><div class="wrap"><nav><a href="terms.html">Terms</a><a href="casso-privacy.html">Privacy</a><a href="guidelines.html">Guidelines</a><a href="child-safety.html">Child safety</a><a href="delete-account.html">Delete account</a></nav>
 <p>Casso is made by <a href="https://zedacin.com/">Zedacin</a>, a proprietorship of Kuvam Sharma, Ludhiana, Punjab, India. For adults, 18+.</p></div></footer>
-<a class="go float" id="float" href="#join">Join the waitlist</a>
+<a class="go float" id="float" href="#join"><span class="pre">Join the waitlist</span><span class="live">Get the app</span></a>
 <dialog class="sheet" id="sheet" aria-labelledby="joinTitle"></dialog>
 <dialog class="sheet" id="leave" aria-labelledby="leaveTitle"><div class="done"><h2 class="title" id="leaveTitle" tabindex="-1">Take your email off the list?</h2>
 <p class="sub" id="leaveText">We delete your application and everything in it. There's no undo.</p><p class="err" id="leaveErr" role="alert" hidden></p>
 <button class="go" id="leaveYes" type="button">Take me off</button><button class="go line" id="leaveNo" type="button" style="margin-top:12px">Keep it</button></div></dialog>
-<script src="casso.js?v=13" defer></script>
+<script src="casso.js?v=14" defer></script>
 </body></html>

@@ -119,14 +119,24 @@ function openForm(focus) {
 }
 sheet.addEventListener("close", () => { const y = scrollY; panel.append($("form"), $("done")); show($("done").hidden ? "hello" : "done"); scrollTo({ top: y, behavior: "instant" }); });
 sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
-for (const a of document.querySelectorAll('a[href="#join"]')) a.addEventListener("click", (e) => { e.preventDefault(); openForm(true); });
+/* The stores. The links live once, in the first screen of the page; while one is "#", its button doesn't show (see the style). */
+const STORE = {}; for (const a of hero.querySelectorAll(".store")) { const link = a.getAttribute("href"); if (link.startsWith("https://")) STORE[a.dataset.store] = link; }
+for (const a of document.querySelectorAll(".again .store")) if (STORE[a.dataset.store]) a.href = STORE[a.dataset.store];
+const live = Object.keys(STORE).length > 0;
+const mine = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "apple" : /Android/.test(navigator.userAgent) ? "google" : null;
+/** After launch a button leads to this phone's store, or to both buttons on a computer. Whoever's store isn't there yet still gets the waitlist. */
+function join(asked) {
+  if (!live || asked || (mine && !STORE[mine])) return openForm(true);
+  if (mine) location.href = STORE[mine]; else scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+}
+for (const a of document.querySelectorAll('a[href="#join"]')) a.addEventListener("click", (e) => { e.preventDefault(); join("form" in a.dataset); });
 $("back").addEventListener("click", () => { if (sheet.open) return sheet.close(); show("hello"); $("open").focus({ preventScroll: true }); });
 /* A small Join button stays in reach, except where there already is one on screen. */
 if ("IntersectionObserver" in window) {
   const near = new Set(), o = new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? near.add(e.target) : near.delete(e.target); $("float").classList.toggle("on", !near.size); });
   for (const e of [hero, ...document.querySelectorAll(".yours, .again")]) o.observe(e);
 }
-if (location.hash === "#join") { openForm(false); }
+if (location.hash === "#join" && !live) { openForm(false); }
 
 const PROBLEM = {
   adults_only: "Casso is for people who are 18 or older.", invalid_age: "Write your age in numbers", invalid_email: "Check your email address", invalid_city: "Write your city in English letters",
