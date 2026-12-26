@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-X4wqUGa2MGF/qNNVxIQka3bs+HgawNzZFvwyJ+Dfxt8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Casso">
+<link rel="icon" href="/preview/icon.png"><link rel="apple-touch-icon" href="/preview/icon.png">
+<title>Casso, a preview</title>
+<style>
+html,body{height:100%;margin:0;background:#090909;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}body{overflow:hidden;position:fixed;inset:0}
+#root{display:flex;height:100%;flex:1}*:focus:not(:focus-visible){outline:none}input,textarea{outline:none!important}textarea{field-sizing:content}
+#wait{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#FFF9F2;font:300 15px system-ui;background:#090909;z-index:9}#wait b{font:300 30px system-ui;letter-spacing:.34em;margin-right:-.34em}#wait span{color:#B9B5AE}
+.desk{display:flex;align-items:center;justify-content:center;background:#000!important}.desk iframe{width:402px;height:min(874px,94vh);border:0;border-radius:44px;box-shadow:0 0 0 9px #1b1b1d,0 0 0 10px #3a3a3d,0 30px 80px #000}
+</style></head><body><noscript>Please switch on JavaScript to see the preview.</noscript>
+<div id="root"></div><div id="wait"><b>CASSO</b><span>One moment</span></div>
+<script>
+// On a computer: the same page inside a phone-sized frame. A page opened further in starts at the beginning, because the sample world starts fresh.
+if (innerWidth > 700 && self === top) { document.body.className = "desk"; document.body.innerHTML = '<iframe src="/preview/" title="Casso, a preview"></iframe>'; }
+else { if (location.pathname !== "/preview/") history.replaceState(null, "", "/preview/"); ["/preview/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js", "/preview/_expo/static/js/web/__common-665be75cabb7013932ca93945ff25f72.js", "/preview/_expo/static/js/web/index-23c466c33e4d558b0e3216f7f8dc3b8e.js"].forEach(function (s) { var e = document.createElement("script"); e.src = s; e.async = false; document.body.appendChild(e); }); }
+</script></body></html>
