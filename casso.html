@@ -59,6 +59,7 @@ h1 em{display:block;font-size:1.13em;line-height:1.02;color:var(--pink);letter-s
 .field[aria-invalid=true]{box-shadow:inset 0 0 0 1.6px #FF9B9D;margin-bottom:8px}
 .small{font-size:13.5px;line-height:1.42;color:var(--mute)}
 .hint{margin:-8px 0 8px}.sure{margin:0 0 14px}
+.towns{pointer-events:auto;touch-action:pan-y;list-style:none;margin:-8px 0 18px;padding:6px 0;max-height:264px;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;background:rgba(12,12,13,.96);box-shadow:inset 0 0 0 1px rgba(255,246,230,.22)}.towns[hidden]{display:none}.towns li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:8px 16px;font-size:16px;line-height:1.3;cursor:pointer}.towns small{font-size:13px;color:#AAA3B0;text-align:right}.towns li:hover,.towns li[aria-selected=true]{background:rgba(255,246,230,.1)}
 .err{color:#FF9B9D;font-size:14px;line-height:1.4;margin:0 0 14px}
 .join .terms{margin-top:14px;text-align:center}.join .terms a{display:inline-block;padding:8px 12px;color:#fff}
 .gift{margin:16px 0 4px;padding:22px;border-radius:36px;border:1px solid var(--rim);background:var(--glass),#0D0D0E;max-width:40ch}.gift p{font-size:16px;line-height:1.42;color:#F1ECE4}.gift .gift1{font-weight:500;font-size:18px;color:var(--pink);margin-bottom:4px}.gift .price{font-size:27px;line-height:1.25;letter-spacing:-.02em}.gift s{color:#9A93A3;font-weight:400;margin-right:10px}.gift .fine{font-size:13px;line-height:1.45;color:#B4ACBB;margin-top:10px}
@@ -149,7 +150,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <label class="lab" for="email">Email</label><input class="field" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="you@example.com" aria-describedby="emailErr"><p class="err" id="emailErr" role="alert" hidden></p>
 <fieldset class="more" id="who"><legend class="lab">I'm a</legend><div class="opts" role="radiogroup" aria-label="I'm a"><button type="button" role="radio" data-v="woman" aria-checked="false">Woman</button><button type="button" role="radio" data-v="man" aria-checked="false">Man</button><button type="button" role="radio" data-v="non_binary" aria-checked="false">Non-binary</button></div></fieldset>
 <div class="pair"><div><label class="lab" for="age">Age</label><input class="field" id="age" name="age" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="18+" aria-describedby="ageErr"></div>
-<div><label class="lab" for="city">City</label><input class="field" id="city" name="city" autocomplete="address-level2" maxlength="40" placeholder="Where you live" aria-describedby="cityErr"></div></div>
+<div><label class="lab" for="city">City</label><input class="field" id="city" name="city" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="Choose your city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cityList" aria-describedby="cityErr"></div></div>
+<ul class="towns" id="cityList" role="listbox" aria-label="Cities" hidden></ul>
 <p class="err" id="ageErr" role="alert" hidden></p><p class="err" id="cityErr" role="alert" hidden></p>
 <label class="lab" for="instagram">Instagram <span class="opt">optional, helps your chances</span></label><input class="field" id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="@yourname" aria-describedby="instagramErr"><p class="err" id="instagramErr" role="alert" hidden></p>
 <div class="trap" aria-hidden="true"><label>Leave this empty<input id="trap" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -219,5 +221,5 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 12px}footer nav a
 <dialog class="sheet" id="leave" aria-labelledby="leaveTitle"><div class="done"><h2 class="title" id="leaveTitle" tabindex="-1">Take your email off the list?</h2>
 <p class="sub" id="leaveText">We delete your application and everything in it. There's no undo.</p><p class="err" id="leaveErr" role="alert" hidden></p>
 <button class="go" id="leaveYes" type="button">Take me off</button><button class="go line" id="leaveNo" type="button" style="margin-top:12px">Keep it</button></div></dialog>
-<script src="casso.js?v=14" defer></script>
+<script src="casso.js?v=14" defer></script><script src="city.js?v=1" defer></script>
 </body></html>
