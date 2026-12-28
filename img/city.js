@@ -1,4 +1,5 @@
 // The city field: a list of all cities and towns in India, narrowed down by the first letters. The list is fetched when somebody goes to the field.
+// It lies in img/ because casso.zedacin.com only passes on casso.js, img/ and fonts/.
 "use strict";
 (() => {
   const box = document.getElementById("city"), list = document.getElementById("cityList");
@@ -33,7 +34,7 @@
   const fetchList = () => {
     if (asked) return open();
     asked = true;
-    const s = document.createElement("script"); s.src = "towns.js?v=1";
+    const s = document.createElement("script"); s.src = "img/towns.js?v=1";
     s.onload = () => {
       all = self.TOWNS.raw.split("\n").map((l) => { const [name, state, said = ""] = l.split("|"); return { name, state: self.TOWNS.states[state], keys: [name, ...said.split(",")].map(plain).filter(Boolean) }; });
       if (document.activeElement === box) open();
